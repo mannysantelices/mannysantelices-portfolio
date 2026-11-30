@@ -1,20 +1,13 @@
-import { Component, OnInit, computed, inject, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { HeroPreloadService } from '../../core/media/hero-preload.service';
 import { CurrentRouteService } from '../../core/navigation/current-route.service';
 import { PAGE_META } from '../../core/seo/page-meta.data';
-import {
-  HERO_IMAGES,
-  HERO_IMAGE_SIZES,
-  HeroImage,
-  ImagePageId,
-  heroFallbackSrc,
-  heroSrcset,
-} from '../../core/site/hero-images.data';
+import { HERO_IMAGES, HeroImage, ImagePageId } from '../../core/site/hero-images.data';
 import { HOME_LINK } from '../../core/site/nav.data';
 import { BOOK_CALL_FRAGMENT } from '../../core/site/site.config';
 import { HeroCopy } from '../content.model';
+import { HeroMedia } from './hero-media';
 
 /**
  * The hero every page starts with: breadcrumb (not on home), the one `h1`, lede, two buttons,
@@ -22,12 +15,10 @@ import { HeroCopy } from '../content.model';
  */
 @Component({
   selector: 'app-page-hero',
-  imports: [RouterLink],
+  imports: [RouterLink, HeroMedia],
   templateUrl: './page-hero.html',
 })
-export class PageHero implements OnInit {
-  private readonly heroPreload = inject(HeroPreloadService);
-
+export class PageHero {
   readonly copy = input.required<HeroCopy>();
 
   protected readonly currentPath = inject(CurrentRouteService).path;
@@ -42,15 +33,7 @@ export class PageHero implements OnInit {
     return PAGE_META[pageId].breadcrumbLabel;
   });
   protected readonly isHome = computed<boolean>(() => this.copy().pageId === 'home');
-  protected readonly image = computed<HeroImage>(() => HERO_IMAGES[this.copy().pageId as ImagePageId]);
-  protected readonly webpSrcset = computed<string>(() => heroSrcset(this.image(), 'webp'));
-  protected readonly jpegSrcset = computed<string>(() => heroSrcset(this.image(), 'jpg'));
-  protected readonly fallbackSrc = computed<string>(() => heroFallbackSrc(this.image()));
-  protected readonly sizes = HERO_IMAGE_SIZES;
-
-  ngOnInit(): void {
-    if (!this.isHome()) {
-      this.heroPreload.apply(this.image());
-    }
-  }
+  protected readonly image = computed<HeroImage>(
+    () => HERO_IMAGES[this.copy().pageId as ImagePageId],
+  );
 }

@@ -81,14 +81,6 @@
 }
 
 /* ---------- CASE-STUDY PAGE ---------- */
-.hero-text-only .hero-inner {
-  max-width: 68ch;
-}
-@media (min-width: bp.$panel-below) {
-  .hero.hero-text-only {
-    display: block;
-  }
-}
 .prose-list {
   margin: 0 0 16px;
   padding-left: 22px;

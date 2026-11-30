@@ -3,18 +3,25 @@
 /* Brand artwork in the home hero. Decorative; text stays in the hero's left column.
    The tile is dark in both themes, so light theme gets a hairline and a soft shadow. */
 .hero-art {
+  display: grid;
+  place-items: center;
   margin: 28px 0 0;
   width: min(100%, 240px);
   aspect-ratio: 1;
   border: 1px solid var(--line);
   border-radius: 24px;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, transparent 37%, rgba(255, 115, 161, 0.24) 38%, transparent 42%),
+    linear-gradient(15deg, #111017 17%, transparent 17.3%),
+    radial-gradient(ellipse at 52% 58%, #49152d, #0b0b10 71%);
   box-shadow: 0 12px 28px rgba(11, 11, 16, 0.14);
 }
 .hero-art img {
   display: block;
-  width: 100%;
+  width: 62%;
   height: auto;
-  border-radius: inherit;
+  filter: drop-shadow(0 16px 20px rgba(255, 31, 110, 0.22));
 }
 
 @mixin dark-theme-art {

@@ -34,30 +34,15 @@
   @if (isHome()) {
     <figure class="hero-art">
       <img
-        src="assets/img/hero-art.svg"
-        width="560"
-        height="560"
+        src="assets/img/mark.svg"
+        width="920"
+        height="1000"
         alt=""
         fetchpriority="high"
         decoding="async"
       />
     </figure>
   } @else {
-    <figure class="hero-media" [attr.data-image]="image().name" [attr.data-tone]="image().tone">
-      <picture>
-        <source type="image/webp" [attr.srcset]="webpSrcset()" [attr.sizes]="sizes" />
-        <img
-          [src]="fallbackSrc()"
-          [attr.srcset]="jpegSrcset()"
-          [attr.sizes]="sizes"
-          [alt]="image().alt"
-          [width]="image().width"
-          [height]="image().height"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
-    </figure>
+    <figure appHeroMedia [image]="image()"></figure>
   }
 </section>
