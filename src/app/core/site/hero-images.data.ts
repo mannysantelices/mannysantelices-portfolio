@@ -20,43 +20,39 @@ export interface HeroImage {
 export const HERO_IMAGE_SIZES: string =
   '(min-width: 1200px) 520px, (min-width: 860px) 45vw, calc(100vw - 40px)';
 
-/** Pages with a photo or illustration hero; the home page uses `assets/img/hero-art.svg` instead. */
-export type ImagePageId = Exclude<HeroPageId, 'home'>;
+/** Pages with responsive artwork. The home page uses the original vector mark. */
+export type ImagePageId = Exclude<HeroPageId, 'home'> | 'case-study-own-site';
 
-/** Owner-supplied images, cropped, blurred and encoded per the visual refresh specification. */
+function conceptImage(name: string, tone: ImageTone, alt: string): HeroImage {
+  return { name: `${name}-hero-v2`, widths: [360, 500], width: 500, height: 450, tone, alt };
+}
+
 export const HERO_IMAGES: Readonly<Record<ImagePageId, HeroImage>> = {
-  'website-creation': {
-    name: 'creation',
-    widths: [480, 800, 1200, 1600],
-    width: 1200,
-    height: 900,
-    tone: 'light',
-    alt: 'Illustration of one website layout shown on a laptop, tablet and phone, with design tokens and component panels.',
-  },
-  'website-improvement': {
-    name: 'improvement',
-    widths: [480, 800, 1200, 1440],
-    width: 1200,
-    height: 750,
-    tone: 'dark',
-    alt: 'Illustrative workspace with code on a laptop, a site analytics dashboard and a heatmap on a tablet.',
-  },
-  'devsecops-consulting': {
-    name: 'devsecops',
-    widths: [480, 800, 1200],
-    width: 1200,
-    height: 800,
-    tone: 'dark',
-    alt: 'Illustration of a delivery pipeline: code, security scan, build, checks and cloud deployment.',
-  },
-  about: {
-    name: 'about',
-    widths: [480, 800, 1200],
-    width: 1200,
-    height: 753,
-    tone: 'dark',
-    alt: 'Illustrative desk setup with code on a monitor and a website shown on laptop, tablet and phone.',
-  },
+  'website-creation': conceptImage(
+    'creation',
+    'light',
+    'Illustration of the same website layout on a laptop and phone.',
+  ),
+  'website-improvement': conceptImage(
+    'improvement',
+    'dark',
+    'Illustrative performance dashboard with a line chart and website audit cards.',
+  ),
+  'devsecops-consulting': conceptImage(
+    'devsecops',
+    'dark',
+    'Three connected modules representing code, a security check, and a cloud release.',
+  ),
+  about: conceptImage(
+    'about',
+    'light',
+    'Illustrated studio desk with a monitor, lamp, and notebooks.',
+  ),
+  'case-study-own-site': conceptImage(
+    'case-study',
+    'dark',
+    'Illustrative before-and-after comparison of two website layouts.',
+  ),
 };
 
 /** `srcset` for one format, e.g. `assets/img/creation-480.webp 480w, ...`. */
@@ -70,5 +66,5 @@ export function heroSrcset(image: HeroImage, extension: 'webp' | 'jpg'): string 
 
 /** The JPEG used as `src` for browsers without `<picture>`/`srcset` support. */
 export function heroFallbackSrc(image: HeroImage): string {
-  return `assets/img/${image.name}-800.jpg`;
+  return `assets/img/${image.name}-${image.width}.jpg`;
 }
