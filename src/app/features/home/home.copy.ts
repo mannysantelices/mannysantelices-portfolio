@@ -5,16 +5,16 @@ import { ContentCard, HeroCopy, SectionCopy } from '../../shared/content.model';
 /** Home page wording from marketing's copy deck (`home.*`). */
 export const HOME_HERO: HeroCopy = {
   pageId: 'home',
-  h1: 'New websites, better websites and DevSecOps consulting on AWS',
+  h1: 'Better websites and DevSecOps on AWS',
   lede: `${BUSINESS_NAME} builds new websites, improves the one you already have, and reviews how your team builds and runs software on AWS. We work remotely, with clients anywhere in the world.`,
   primaryLabel: BOOK_CALL_LABEL,
   secondaryLabel: 'See our services',
   secondaryFragment: 'services',
-  eyebrow: 'Remote web and DevSecOps studio',
+  eyebrow: BUSINESS_NAME,
   proof: ['Every change reviewed by a person', 'Scope agreed before we start', 'AWS-first'],
 };
 
-/** PetWorld lab band under the services cards. Owner-approved wording. */
+/** PetWorld lab band below the homepage case study. Owner-approved wording. */
 export const HOME_LAB = {
   badge: 'Lab project',
   title: 'PetWorld',

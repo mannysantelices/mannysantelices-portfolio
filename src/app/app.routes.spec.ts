@@ -10,7 +10,7 @@ interface RouteExpectation {
 }
 
 const EXPECTED_ROUTES: readonly RouteExpectation[] = [
-  { url: '/', heading: 'DevSecOps consulting on AWS' },
+  { url: '/', heading: 'Better websites and DevSecOps on AWS' },
   { url: '/website-creation', heading: 'Website creation' },
   { url: '/website-improvement', heading: 'Website improvement' },
   { url: '/devsecops-consulting', heading: 'DevSecOps consulting' },

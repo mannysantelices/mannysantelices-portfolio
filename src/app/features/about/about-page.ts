@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 
+import { GITHUB_URL, LINKEDIN_URL } from '../../core/site/site.config';
 import { CardGrid } from '../../shared/card-grid/card-grid';
 import { PageHero } from '../../shared/page-hero/page-hero';
 import { PageSection } from '../../shared/page-section/page-section';
@@ -8,6 +9,7 @@ import {
   ABOUT_BACKGROUND_PARAGRAPHS,
   ABOUT_BACKGROUND_SECTION,
   ABOUT_CREDENTIAL,
+  ABOUT_FOUNDER_LINE,
   ABOUT_HERO,
   ABOUT_RELATED_SECTION,
   ABOUT_TOOLS_SECTION,
@@ -25,6 +27,9 @@ export class AboutPage {
   protected readonly hero = ABOUT_HERO;
   protected readonly backgroundSection = ABOUT_BACKGROUND_SECTION;
   protected readonly backgroundParagraphs = ABOUT_BACKGROUND_PARAGRAPHS;
+  protected readonly founderLine = ABOUT_FOUNDER_LINE;
+  protected readonly linkedinUrl = LINKEDIN_URL;
+  protected readonly githubUrl = GITHUB_URL;
   protected readonly credential = ABOUT_CREDENTIAL;
   protected readonly remoteSection = REMOTE_SECTION;
   protected readonly remoteCards = REMOTE_CARDS;

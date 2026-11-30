@@ -5,8 +5,13 @@
     @for (paragraph of backgroundParagraphs; track paragraph) {
       <p>{{ paragraph }}</p>
     }
+    <p>{{ founderLine }}</p>
     <p class="credential">
       <span class="chip cert">{{ credential }}</span>
+    </p>
+    <p>
+      Founder profiles:
+      <a [href]="linkedinUrl">LinkedIn</a>&ngsp;·&ngsp;<a [href]="githubUrl">GitHub</a>
     </p>
   </div>
 </app-page-section>

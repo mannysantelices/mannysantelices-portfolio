@@ -1,6 +1,6 @@
 import { FOUNDER } from '../site/founder.data';
 import { BUSINESS_NAME, SITE_URL } from '../site/site.config';
-import { ALL_PAGE_META, PAGE_META, canonicalUrl } from './page-meta.data';
+import { ALL_PAGE_META, canonicalUrl } from './page-meta.data';
 import { PageMeta } from './page-meta.model';
 
 const TITLE_MAX: number = 70;
@@ -45,11 +45,8 @@ describe('page meta data', () => {
     expect(distinctCount(canonicals)).toBe(ALL_PAGE_META.length);
   });
 
-  it('names the founder on the about page only', () => {
-    const otherPages = ALL_PAGE_META.filter((meta: PageMeta) => meta.id !== 'about');
-
-    expect(PAGE_META.about.title).toContain(FOUNDER.name);
-    for (const meta of otherPages) {
+  it('uses the business identity rather than the founder name in page metadata', () => {
+    for (const meta of ALL_PAGE_META) {
       expect(`${meta.title} ${meta.description}`).not.toContain(FOUNDER.name);
     }
   });
