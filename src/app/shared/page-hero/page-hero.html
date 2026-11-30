@@ -1,4 +1,4 @@
-<section class="hero wrap" aria-labelledby="page-title">
+<section class="hero wrap" [class.hero-home]="isHome()" aria-labelledby="page-title">
   <div class="hero-inner">
     @if (breadcrumbLabel(); as label) {
       <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -37,7 +37,7 @@
         src="assets/img/hero-art.svg"
         width="560"
         height="560"
-        alt="Santelices Systems logo mark, a pink angular letter S on a dark background with pink diagonal streaks"
+        alt=""
         fetchpriority="high"
         decoding="async"
       />

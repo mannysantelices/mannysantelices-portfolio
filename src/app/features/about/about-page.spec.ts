@@ -5,6 +5,7 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { routes } from '../../app.routes';
 import { FOUNDER } from '../../core/site/founder.data';
 import { SERVICES } from '../../core/site/services.data';
+import { BUSINESS_NAME } from '../../core/site/site.config';
 
 const CREDENTIAL_PATTERN: RegExp = /AWS Certified Developer/g;
 
@@ -18,7 +19,8 @@ describe('AboutPage', () => {
   });
 
   it('names the founder and every fact the structured data states about them', () => {
-    expect(page.textContent).toContain(FOUNDER.name);
+    expect(page.querySelector('h1')?.textContent).toBe(`About ${BUSINESS_NAME}`);
+    expect(page.querySelector('#background')?.textContent).toContain(FOUNDER.name);
     expect(page.textContent?.toLowerCase()).toContain('founder');
     for (const topic of FOUNDER.knowsAbout) {
       expect(page.textContent?.toLowerCase()).toContain(topic.toLowerCase());

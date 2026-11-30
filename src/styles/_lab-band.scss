@@ -1,18 +1,18 @@
-/* PetWorld "Lab project" band under the home services cards. Secondary to the services. */
+/* PetWorld project band follows the homepage case study. */
 .lab-band {
   display: grid;
-  grid-template-columns: 96px 1fr;
-  gap: 20px 24px;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 16px;
   align-items: center;
   margin-top: 32px;
-  padding: 28px;
+  padding: 18px;
   background: var(--bg-panel);
   border: 1px dashed var(--line-strong);
   border-radius: var(--radius-lg);
 }
 .lab-art {
-  width: 96px;
-  height: 96px;
+  width: 64px;
+  height: 64px;
 }
 .lab-badge {
   display: inline-block;
@@ -45,7 +45,9 @@
 
 @media (min-width: 760px) {
   .lab-band {
-    grid-template-columns: 160px 1fr auto;
+    grid-template-columns: 160px minmax(0, 1fr) auto;
+    gap: 20px 24px;
+    padding: 28px;
   }
   .lab-art {
     width: 160px;

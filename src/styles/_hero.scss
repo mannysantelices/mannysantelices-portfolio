@@ -25,6 +25,13 @@
   z-index: 1;
 }
 
+.hero-home {
+  padding-bottom: 40px;
+}
+.hero-home::before {
+  background: radial-gradient(ellipse at 82% 25%, var(--accent-tint), transparent 68%);
+}
+
 .hero-eyebrow {
   display: flex;
   align-items: center;
@@ -86,6 +93,10 @@
   font-style: normal;
   color: var(--accent-text);
 }
+.hero-home h1 {
+  font-size: clamp(36px, 5.1vw, 62px);
+  max-width: 17ch;
+}
 
 .hero-sub {
   font-size: 19px;
@@ -115,6 +126,11 @@
     grid-template-columns: 1.15fr 1fr;
     gap: 64px;
     padding-block: calc(var(--header-h) + 96px) 112px;
+  }
+
+  .hero-home {
+    grid-template-columns: 1.2fr 1fr;
+    padding-block: calc(var(--header-h) + 56px) 72px;
   }
 }
 

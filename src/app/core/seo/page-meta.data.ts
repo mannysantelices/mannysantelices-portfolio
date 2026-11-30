@@ -1,4 +1,3 @@
-import { FOUNDER } from '../site/founder.data';
 import { PageId } from '../site/page-id';
 import { BUSINESS_NAME, SITE_URL } from '../site/site.config';
 import { PageMeta } from './page-meta.model';
@@ -45,8 +44,8 @@ export const PAGE_META: Readonly<Record<PageId, PageMeta>> = {
   about: {
     id: 'about',
     path: 'about',
-    title: `About ${BUSINESS_NAME} and Founder ${FOUNDER.name}`,
-    description: `About ${BUSINESS_NAME}, a remote web and DevSecOps services business founded by ${FOUNDER.name}. Background, AWS focus and the tools we work with.`,
+    title: `About ${BUSINESS_NAME}`,
+    description: `Learn how ${BUSINESS_NAME} builds and improves websites, reviews AWS infrastructure and works remotely with clients worldwide.`,
     breadcrumbLabel: 'About',
   },
   'case-study-own-site': {
