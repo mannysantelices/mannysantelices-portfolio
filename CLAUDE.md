@@ -38,7 +38,7 @@ paths). Adding a route means: `app.routes.ts`, `core/site/page-id.ts`,
 ## Commands
 
 - `npm test -- --watch=false` — unit tests once (Vitest); exits non-zero on failure.
-- `npx ng build --base-href /mannysantelices-portfolio/` — production build; output in
+- `npm run build -- --base-href /mannysantelices-portfolio/` — production build; output in
   `dist/mannysantelices-portfolio/browser` with one `index.html` per route.
 - `test -f dist/mannysantelices-portfolio/browser/index.html && rm dist/mannysantelices-portfolio/browser/index.csr.html`
   — run after every build before checking or serving the output; it is the same command as
@@ -97,7 +97,7 @@ paths). Adding a route means: `app.routes.ts`, `core/site/page-id.ts`,
 
 ## Deploy
 
-- `npx ng build --base-href /mannysantelices-portfolio/` matches the GitHub Pages path. The
+- `npm run build -- --base-href /mannysantelices-portfolio/` matches the GitHub Pages path. The
   base path is also in `core/site/site.config.ts` (`BASE_PATH`), `public/404.html`,
   `public/sitemap.xml` and `public/robots.txt` — change all of them together if the repo is
   ever renamed.
@@ -138,11 +138,9 @@ paths). Adding a route means: `app.routes.ts`, `core/site/page-id.ts`,
   inside any deferred callback rather than closing over an early reference; confirmed via
   this exact bug on `ng serve` (dev-mode hydration timing), verified fixed by switching to
   `afterNextRender` and re-querying in the fallback.
-- The CSP `script-src` must include `'unsafe-inline'` — Angular SSR emits small inline
-  bootstrap scripts (the hydration event-dispatch contract, transfer-state) whose content
-  differs per build/page, so hash-allowlisting isn't practical, and GitHub Pages can't
-  inject a per-request nonce since it's static hosting. Blocking them doesn't break
-  hydration outright but does silently drop Angular's early-event-replay mechanism.
+- Angular SSR emits inline hydration and loading scripts. The production build hashes the
+  executable inline scripts per page so event replay works under a restrictive policy.
+  Use `npm run build` for release artifacts. The source policy accommodates local development.
 - Control-flow blocks (`@if`, `@switch`) placed directly inside certain elements (a
   `<button>` was the case that broke) can throw a hard `NG0500` hydration mismatch at
   runtime ("expected a comment node but found a text node"), because SSR emits plain text

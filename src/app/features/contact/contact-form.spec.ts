@@ -87,6 +87,17 @@ describe('ContactForm', () => {
     expect(document.activeElement).toBe(control('name'));
   });
 
+  it('rejects programmatically supplied values above the displayed field limits', async () => {
+    fillValidValues();
+    control('name').value = 'a'.repeat(control('name').maxLength + 1);
+    control('email').value = 'a'.repeat(control('email').maxLength) + '@example.test';
+    control('message').value = 'a'.repeat(control('message').maxLength + 1);
+    await submit();
+
+    expect(sendForm).not.toHaveBeenCalled();
+    expect(host.querySelectorAll('.field-error').length).toBe(3);
+  });
+
   it('shows the success message in the status region and removes the fields', async () => {
     fillValidValues();
     await submit();
