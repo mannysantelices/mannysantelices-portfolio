@@ -51,16 +51,41 @@ describe('HomePage', () => {
   });
 
   it('links both lab projects to their base-relative static demos', () => {
-    const labs = Array.from(page.querySelectorAll('#work aside.lab-band'));
+    const labs = Array.from(
+      page.querySelectorAll('#work aside.agentworld-feature, #work aside.lab-band'),
+    );
 
     expect(labs.map((lab) => lab.querySelector('h3')?.textContent)).toEqual([
-      'PetWorld',
       'Santelices AgentWorld',
+      'PetWorld',
     ]);
     expect(labs.map((lab) => lab.querySelector('a')?.getAttribute('href'))).toEqual([
-      'petworld/',
       'agentworld/',
+      'petworld/',
     ]);
+    expect(page.querySelector('.agentworld-feature img')?.getAttribute('src')).toBe(
+      'assets/img/agentworld-hero.webp',
+    );
+    const episodes = Array.from(page.querySelectorAll('.agentworld-episodes li'));
+    expect(episodes.map((episode) => episode.textContent)).toEqual([
+      'Mango Puts the Toys Away',
+      'Mango Waters the Plant',
+    ]);
+  });
+
+  it('features Storyhouse independently with two episode thumbnails and its own link', () => {
+    const feature = page.querySelector('#work aside.storyhouse-feature');
+
+    expect(feature?.querySelector('h3')?.textContent).toBe('Santelices Storyhouse');
+    expect(feature?.querySelector('a')?.getAttribute('href')).toBe('storyhouse/');
+    const thumbnails = Array.from(feature?.querySelectorAll('img') ?? [], (image) =>
+      image.getAttribute('src'),
+    );
+    expect(thumbnails).toEqual([
+      'storyhouse/mango-puts-the-toys-away.webp',
+      'storyhouse/mango-waters-the-plant.webp',
+    ]);
+    expect(page.querySelector('.agentworld-feature a[href="storyhouse/"]')).toBeNull();
   });
 
   it('has no tools list and no bare fragment link', () => {

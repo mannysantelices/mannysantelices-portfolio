@@ -9,9 +9,11 @@ import { BOOK_CALL_LABEL } from './book-call.copy';
 @Component({
   selector: 'app-book-call',
   imports: [RouterLink],
-  template: `<a class="btn btn-primary" [routerLink]="currentPath()" [fragment]="fragment">{{
-    label
-  }}</a>`,
+  template: `
+    <a class="btn btn-primary" [routerLink]="currentPath()" [fragment]="fragment">
+      {{ label }}<span class="link-arrow" aria-hidden="true"></span>
+    </a>
+  `,
 })
 export class BookCall {
   protected readonly currentPath = inject(CurrentRouteService).path;

@@ -33,21 +33,12 @@
 }
 
 .hero-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin: 0 0 16px;
   font-family: var(--font-mono);
   font-size: 14px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--teal);
-}
-.hero-eyebrow::before {
-  content: '';
-  width: 28px;
-  height: 2px;
-  background: currentColor;
 }
 .hero-proof {
   list-style: none;

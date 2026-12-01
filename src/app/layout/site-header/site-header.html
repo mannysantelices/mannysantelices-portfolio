@@ -43,6 +43,17 @@
               >
             </li>
           }
+          <li>
+            <button
+              class="work-dialog-trigger"
+              type="button"
+              aria-haspopup="dialog"
+              aria-controls="our-work-dialog"
+              (click)="workDialog.showModal()"
+            >
+              Our Work
+            </button>
+          </li>
         </ul>
       </nav>
       <div class="nav-right">
@@ -65,3 +76,35 @@
     </div>
   </div>
 </header>
+<dialog #workDialog id="our-work-dialog" class="work-dialog" aria-labelledby="our-work-dialog-title">
+  <div class="work-dialog-heading">
+    <h2 id="our-work-dialog-title">Our Work</h2>
+    <button class="btn btn-ghost" type="button" (click)="workDialog.close()" autofocus>Close</button>
+  </div>
+  <ul class="work-dialog-links">
+    <li>
+      <a [routerLink]="caseStudyLink.path" (click)="workDialog.close(); closeMenu()">
+        <strong>Website case study</strong>
+        <span>How we rebuilt the Santelices Systems website.</span>
+      </a>
+    </li>
+    <li>
+      <a href="storyhouse/">
+        <strong>Santelices Storyhouse</strong>
+        <span>Watch two Little Mango Stories episodes.</span>
+      </a>
+    </li>
+    <li>
+      <a href="agentworld/">
+        <strong>Santelices AgentWorld</strong>
+        <span>Follow a simulated Content Studio workday.</span>
+      </a>
+    </li>
+    <li>
+      <a href="petworld/">
+        <strong>PetWorld</strong>
+        <span>Meet a pet that explores and grows in a 3D world.</span>
+      </a>
+    </li>
+  </ul>
+</dialog>

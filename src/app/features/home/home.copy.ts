@@ -15,26 +15,36 @@ export const HOME_HERO: HeroCopy = {
 };
 
 /** Lab projects use plain links to static folders, relative to the site base href. */
-export const HOME_LABS = [
-  {
-    headingId: 'lab-title',
-    art: 'voxel',
-    badge: 'Lab project',
-    title: 'PetWorld',
-    body: 'A 3D browser game where a pet lives, fights and grows on its own. Built in our own time; try the playable demo. It is a side project, not a client service.',
-    linkLabel: 'Play the PetWorld demo',
-    href: 'petworld/',
-  },
-  {
-    headingId: 'agentworld-title',
-    art: 'brand',
-    badge: 'Workday simulation',
-    title: 'Santelices AgentWorld',
-    body: 'Explore a simulated studio workday. Select an agent to see its sample task as a project moves from research to production and review.',
-    linkLabel: 'Explore the AgentWorld demo',
-    href: 'agentworld/',
-  },
+export const HOME_LAB = {
+  badge: 'Lab project',
+  title: 'PetWorld',
+  body: 'A 3D browser game where a pet lives, fights and grows on its own. Built in our own time; try the playable demo. It is a side project, not a client service.',
+  linkLabel: 'Play the PetWorld demo',
+  href: 'petworld/',
+} as const;
+
+const STORYHOUSE_EPISODES = [
+  { title: 'Mango Puts the Toys Away', imagePath: 'storyhouse/mango-puts-the-toys-away.webp' },
+  { title: 'Mango Waters the Plant', imagePath: 'storyhouse/mango-waters-the-plant.webp' },
 ] as const;
+
+export const HOME_AGENTWORLD = {
+  title: 'Santelices AgentWorld',
+  body: 'Step into a simulated Santelices Content Studio workday. Select an agent to see how a project moves from research through production and review.',
+  episodesHeading: 'Little Mango Stories episodes',
+  episodes: STORYHOUSE_EPISODES.map((episode) => episode.title),
+  linkLabel: 'Explore the AgentWorld demo',
+  href: 'agentworld/',
+  imagePath: 'assets/img/agentworld-hero.webp',
+} as const;
+
+export const HOME_STORYHOUSE = {
+  title: 'Santelices Storyhouse',
+  body: 'Watch Little Mango Stories, a pair of gentle animated adventures for toddlers and their grown-ups.',
+  linkLabel: 'Watch Little Mango Stories',
+  href: 'storyhouse/',
+  episodes: STORYHOUSE_EPISODES,
+} as const;
 
 export const HOME_SERVICES_SECTION: SectionCopy = {
   id: 'services',

@@ -1,0 +1,60 @@
+.work-dialog {
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 4vw, 32px);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-2);
+}
+
+.work-dialog::backdrop {
+  background: rgb(11 11 16 / 65%);
+}
+
+.work-dialog-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.work-dialog-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 5vw, 34px);
+  line-height: 1.15;
+}
+
+.work-dialog-links {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.work-dialog-links a {
+  display: grid;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.work-dialog-links a:hover {
+  border-color: var(--accent);
+}
+
+.work-dialog-links a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.work-dialog-links a span {
+  color: var(--ink-dim);
+}

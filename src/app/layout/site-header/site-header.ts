@@ -11,7 +11,7 @@ import {
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
 import { CurrentRouteService } from '../../core/navigation/current-route.service';
-import { CONTACT_FRAGMENT, CONTACT_LABEL, PRIMARY_NAV_LINKS } from '../../core/site/nav.data';
+import { CASE_STUDY_LINK, CONTACT_FRAGMENT, CONTACT_LABEL, PRIMARY_NAV_LINKS } from '../../core/site/nav.data';
 import { BUSINESS_NAME } from '../../core/site/site.config';
 import { ThemeService } from '../../core/theme/theme.service';
 import { Wordmark, splitWordmark } from './wordmark';
@@ -44,6 +44,7 @@ export class SiteHeader {
   protected readonly currentPath = inject(CurrentRouteService).path;
   protected readonly wordmark: Wordmark = splitWordmark(BUSINESS_NAME);
   protected readonly links = PRIMARY_NAV_LINKS;
+  protected readonly caseStudyLink = CASE_STUDY_LINK;
   protected readonly contactLabel = CONTACT_LABEL;
   protected readonly contactFragment = CONTACT_FRAGMENT;
   protected readonly exactMatch = { exact: true };

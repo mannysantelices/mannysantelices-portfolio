@@ -17,6 +17,9 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
   <style>
     #agentworld { display:grid; gap:1em; }
     #agentworld .aw-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.7em; }
+    #agentworld .aw-episode { display:flex; flex-wrap:wrap; align-items:center; gap:.5em; }
+    #agentworld .aw-episode[hidden] { display:none; }
+    #agentworld .aw-episode select { max-width:100%; }
     #agentworld .aw-map {
       display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8em; padding:.8em;
       border:1px solid var(--border); border-radius:1em;
@@ -117,6 +120,13 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
     <button class="btn" type="button" data-pause>Pause workday</button>
     <button class="btn" type="button" data-live-toggle hidden>Switch to live Codex</button></div>
   </header>
+  <div class="aw-episode" data-episode-controls>
+    <label for="aw-episode">Little Mango Stories episode</label>
+    <select class="btn" id="aw-episode">
+      <option value="toys">Mango Puts the Toys Away</option>
+      <option value="plant">Mango Waters the Plant</option>
+    </select>
+  </div>
   <p data-phase aria-live="polite"></p>
   <div class="aw-map" role="group" aria-label="AgentWorld studio map"></div>
   <section class="card aw-inspector" aria-live="polite" aria-labelledby="aw-agent-name">
@@ -132,6 +142,8 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
     const demoButton = root.querySelector('[data-demo]');
     const pauseButton = root.querySelector('[data-pause]');
     const liveToggle = root.querySelector('[data-live-toggle]');
+    const episodeControls = root.querySelector('[data-episode-controls]');
+    const episodeSelect = root.querySelector('#aw-episode');
     const modeOutput = root.querySelector('[data-mode]');
     const phaseOutput = root.querySelector('[data-phase]');
     const nameOutput = root.querySelector('#aw-agent-name');
@@ -175,6 +187,10 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
       ['Simulated release', {'Studio Director':'Signing off the pilot','Marketing':'Preparing channel edits','YouTube channel manager':'Preparing the upload package'}],
       ['Complete', {}],
     ];
+    const episodeTasks = {
+      toys: {'Writing the script':'Writing the tidy-up story', 'Drawing the storyboard':'Storyboarding the playroom', 'Animating and editing':'Animating toy cleanup'},
+      plant: {'Writing the script':'Writing the watering story', 'Drawing the storyboard':'Storyboarding the garden', 'Animating and editing':'Animating the garden scene'},
+    };
     const local = root.hasAttribute('data-local-feed');
     let demo = !local;
     let step = 0;
@@ -183,8 +199,13 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
     let selected = rooms[0][2][0];
     const buttons = new Map();
 
+    function phaseTask(tasks, role) {
+      const task = tasks[role];
+      return episodeTasks[episodeSelect.value]?.[task] ?? task;
+    }
+
     function taskFor(agent) {
-      return demo ? phases[step][1][agent[0]] : live.working[agent[0]];
+      return demo ? phaseTask(phases[step][1], agent[0]) : live.working[agent[0]];
     }
 
     function agentState(agent) {
@@ -210,7 +231,8 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
       updateText(nameOutput, selected[0]);
       const task = taskFor(selected);
       updateText(stateOutput, (demo ? 'Simulation · ' : 'Local Codex · ') + agentState(selected));
-      const completedTask = demo ? phases.slice(0, step).reverse().find(([, tasks]) => Object.hasOwn(tasks, selected[0]))?.[1][selected[0]] : null;
+      const completedPhase = demo ? phases.slice(0, step).reverse().find(([, tasks]) => Object.hasOwn(tasks, selected[0])) : null;
+      const completedTask = completedPhase ? phaseTask(completedPhase[1], selected[0]) : null;
       updateText(taskOutput, task || (completedTask ? 'Finished: ' + completedTask : demo ? selected[1] : live.connected ? 'No active task detected for this role.' : 'Waiting for the local activity feed.'));
       updateText(modeOutput, demo ? 'Workday simulation' : live.connected ? 'Live Codex' : 'Codex feed unavailable');
       const phaseText = demo
@@ -219,6 +241,7 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
       updateText(phaseOutput, phaseText);
       updateText(demoButton, demo ? finished ? 'Replay workday' : 'Restart workday' : 'Simulate a workday');
       pauseButton.hidden = !demo || finished;
+      episodeControls.hidden = !demo;
       updateText(pauseButton, paused ? 'Resume workday' : 'Pause workday');
       liveToggle.hidden = !local || !demo;
     }
@@ -252,7 +275,9 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
       if (!demo || paused || step === phases.length - 1) return;
       timer = setTimeout(() => { step += 1; render(); queueStage(); }, 5500);
     }
-    demoButton.addEventListener('click', () => { demo = true; step = 0; paused = false; render(); queueStage(); });
+    function startEpisode() { demo = true; step = 0; paused = false; render(); queueStage(); }
+    demoButton.addEventListener('click', startEpisode);
+    episodeSelect.addEventListener('change', startEpisode);
     pauseButton.addEventListener('click', () => { paused = !paused; render(); queueStage(); });
     liveToggle.addEventListener('click', () => { demo = false; render(); queueStage(); });
     root.addEventListener('codex-activity', ({detail}) => {
@@ -267,6 +292,6 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
 <section class="world-guide" aria-labelledby="world-guide-title">
 <h2 id="world-guide-title">How AgentWorld works</h2>
 <p>Santelices AgentWorld gives each role a desk in a shared studio. A working character walks to its desk, an idle character sleeps, and the bubble above each character shows its current status. Select any character to read the task in more detail.</p>
-<p>The workday simulation follows a Content Studio episode from planning and audience research through creative production, review, and a simulated release. The public demo uses sample tasks and never connects to anyone’s Codex session.</p>
+<p>Choose either Little Mango Stories episode to follow a simulated Content Studio workday from planning and audience research through production, review, and release. The public demo shows sample production tasks. It does not play the episodes or connect to a Codex session.</p>
 </section>
 </main></body></html>

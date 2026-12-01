@@ -22,6 +22,7 @@ import {
 } from './home.copy';
 import { LabBand } from './lab-band';
 import { ServiceCards } from './service-cards';
+import { StoryhouseFeature } from './storyhouse-feature';
 
 /** Home: hero, services, Snapshots, how we work, case study, about teaser. Composes only. */
 @Component({
@@ -34,6 +35,7 @@ import { ServiceCards } from './service-cards';
     PageHero,
     PageSection,
     ServiceCards,
+    StoryhouseFeature,
     LabBand,
   ],
   templateUrl: './home-page.html',

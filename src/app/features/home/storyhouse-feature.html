@@ -1,0 +1,24 @@
+<aside class="storyhouse-feature reveal" aria-labelledby="storyhouse-title">
+  <div class="storyhouse-copy">
+    <h3 id="storyhouse-title">{{ storyhouse.title }}</h3>
+    <p>{{ storyhouse.body }}</p>
+    <a class="btn btn-primary" [attr.href]="storyhouse.href">
+      {{ storyhouse.linkLabel }}<span class="link-arrow" aria-hidden="true"></span>
+    </a>
+  </div>
+  <ul class="storyhouse-episodes" aria-label="Featured episodes">
+    @for (episode of storyhouse.episodes; track episode.imagePath) {
+      <li>
+        <img
+          [src]="episode.imagePath"
+          alt=""
+          width="960"
+          height="540"
+          loading="lazy"
+          decoding="async"
+        />
+        <span>{{ episode.title }}</span>
+      </li>
+    }
+  </ul>
+</aside>
