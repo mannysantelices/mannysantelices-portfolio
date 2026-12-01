@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Watch Little Mango Stories, an animated series from Santelices Storyhouse." />
+    <title>Little Mango Stories | Santelices Storyhouse</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --background: light-dark(#fbf8f5, #141319);
+        --surface: light-dark(#fff, #26232b);
+        --text: light-dark(#201820, #f5edf4);
+        --secondary: light-dark(#54404a, #d7c9d1);
+        --border: light-dark(#d9cbd2, #544652);
+        --accent: light-dark(#a01048, #ff90b5);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--background); color: var(--text); font: 1rem/1.6 system-ui, sans-serif; }
+      main { width: min(70rem, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+      a { color: var(--accent); text-underline-offset: .2em; }
+      nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+      .intro { padding-block: clamp(2rem, 7vw, 4rem) 1.5rem; }
+      .credit { color: var(--accent); font-weight: 650; }
+      h1 { margin: 0; font-size: clamp(2rem, 6vw, 4rem); line-height: 1.1; }
+      .intro p { margin: .45rem 0; }
+      .episodes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1.25rem; }
+      article { overflow: hidden; background: var(--surface); border: 1px solid var(--border); border-radius: 1rem; }
+      video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #141319; }
+      .episode-copy { padding: 1.125rem; }
+      h2 { margin: .125rem 0 .4rem; font-size: 1.25rem; line-height: 1.3; }
+      .episode-copy p { margin: 0; color: var(--secondary); }
+      .episode-number { font-size: .875rem; font-weight: 650; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Santelices Systems">
+        <a href="../">Santelices Systems</a>
+        <a href="../agentworld/">Explore AgentWorld</a>
+      </nav>
+      <header class="intro">
+        <p class="credit">Santelices Storyhouse</p>
+        <h1>Little Mango Stories</h1>
+        <p>Join Mango for small adventures and everyday discoveries. Produced by Santelices Content Studio.</p>
+      </header>
+      <section class="episodes" aria-label="Episodes">
+        <article aria-labelledby="episode-one">
+          <video controls playsinline preload="none" poster="mango-puts-the-toys-away.webp" aria-labelledby="episode-one">
+            <source src="mango-puts-the-toys-away.mp4" type="video/mp4" />
+            <track kind="captions" src="mango-puts-the-toys-away.vtt" srclang="en" label="English" />
+            <a href="mango-puts-the-toys-away.mp4">Open Episode 1</a>
+          </video>
+          <div class="episode-copy">
+            <p class="episode-number">Episode 1</p>
+            <h2 id="episode-one">Mango Puts the Toys Away</h2>
+            <p>A runaway ball helps Mango learn to put things away one toy at a time.</p>
+          </div>
+        </article>
+        <article aria-labelledby="episode-two">
+          <video controls playsinline preload="none" poster="mango-waters-the-plant.webp" aria-labelledby="episode-two">
+            <source src="mango-waters-the-plant.mp4" type="video/mp4" />
+            <track kind="captions" src="mango-waters-the-plant.vtt" srclang="en" label="English" />
+            <a href="mango-waters-the-plant.mp4">Open Episode 2</a>
+          </video>
+          <div class="episode-copy">
+            <p class="episode-number">Episode 2</p>
+            <h2 id="episode-two">Mango Waters the Plant</h2>
+            <p>Mango learns to care for a little plant with a small watering can.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
