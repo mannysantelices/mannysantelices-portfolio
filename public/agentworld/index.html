@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santelices AgentWorld | Santelices Systems</title>
+<meta name="description" content="Explore how Santelices Systems agents take a project from research to review in an interactive studio.">
+<style>
+:root {color-scheme:light dark;--background:light-dark(#fbf8f5,#141319);--foreground:light-dark(#201820,#f5edf4);--border:light-dark(#cbbcc7,#51434f);--popover:light-dark(#fff,#28212d);--popover-foreground:var(--foreground);--accent:light-dark(#f5e2ee,#3c263a);--accent-foreground:var(--foreground);--ring:light-dark(#a01048,#ff90b5);--blue:light-dark(#3058a8,#8ab0ff);--purple:light-dark(#7646a6,#c2a0ee);--green:light-dark(#28745b,#83d2aa);--orange:light-dark(#8f431b,#e5a475);--font-size-base:1rem;}
+body {margin:0;background:var(--background);color:var(--foreground);font:1rem/1.5 system-ui,sans-serif;}
+main {width:min(70rem,calc(100% - 2rem));margin:2rem auto;}
+a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)} h2 {font-size:1.15rem}
+.btn {border:1px solid var(--border);border-radius:.5rem;padding:.45rem .7rem;background:var(--popover);color:var(--foreground);font:inherit;cursor:pointer}
+.card {padding:1rem;border:1px solid var(--border);border-radius:.7rem}
+.text-small {font-size:.8em} .cursor-interaction {cursor:pointer}
+.world-guide {display:grid;gap:.5rem;margin:1.5rem 0}
+</style></head>
+<body><main><a href="../">Back to Santelices Systems</a>
+<section id="agentworld" aria-labelledby="aw-title">
+  <style>
+    #agentworld { display:grid; gap:1em; }
+    #agentworld .aw-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.7em; }
+    #agentworld .aw-map {
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.8em; padding:.8em;
+      border:1px solid var(--border); border-radius:1em;
+      background:repeating-linear-gradient(0deg,transparent 0 23px,color-mix(in srgb,var(--foreground) 8%,transparent) 24px),
+        repeating-linear-gradient(90deg,transparent 0 23px,color-mix(in srgb,var(--foreground) 8%,transparent) 24px),
+        color-mix(in srgb,var(--viz-series-3, var(--green)) 10%,var(--background));
+    }
+    #agentworld .aw-room {
+      display:grid; grid-template-rows:auto 1fr; gap:.45em; min-width:0; padding:.5em;
+      border:1px solid var(--border); border-radius:.65em;
+      background:color-mix(in srgb,var(--room) 13%,var(--background));
+      box-shadow:0 4px color-mix(in srgb,var(--room) 28%,var(--background));
+    }
+    #agentworld .aw-room h2 { padding:.2em .2em .4em; }
+    #agentworld .aw-agents { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3em; align-content:start; }
+    #agentworld .aw-pet {
+      appearance:none; display:grid; grid-template-rows:3em 3.6em auto; align-items:center; justify-items:center;
+      min-width:0; padding:.3em .15em; border:1px solid transparent; border-radius:.5em;
+      background:transparent; color:var(--foreground); font:inherit; overflow-wrap:anywhere;
+    }
+    #agentworld .aw-pet[aria-pressed="true"] { background:var(--accent); color:var(--accent-foreground); border-color:var(--ring); }
+    #agentworld .aw-pet:focus-visible { outline:2px solid var(--ring); }
+    #agentworld .aw-bubble {
+      position:relative; align-self:end; display:grid; place-items:center; min-height:2em; padding:.15em .4em;
+      border:1px solid var(--border); border-radius:.45em; background:var(--popover); color:var(--popover-foreground);
+      text-align:center;
+    }
+    #agentworld .aw-bubble::after {
+      content:""; position:absolute; width:.35em; height:.35em; bottom:-.25em; left:calc(50% - .175em);
+      transform:rotate(45deg); border:solid var(--border); border-width:0 1px 1px 0; background:var(--popover);
+    }
+    #agentworld .aw-scene { position:relative; display:grid; place-items:center; width:100%; min-height:3em; }
+    #agentworld .aw-sprite { display:grid; justify-items:center; color:var(--room); z-index:1; }
+    #agentworld .aw-face {
+      position:relative; width:28px; height:24px; background:currentColor;
+      clip-path:polygon(0 20%,60% 0,100% 15%,100% 80%,44% 100%,0 82%);
+    }
+    #agentworld .aw-face::after {
+      content:""; position:absolute; top:11px; left:6px; width:4px; height:4px;
+      background:var(--background); box-shadow:10px 2px var(--background);
+    }
+    #agentworld .aw-body {
+      width:19px; height:12px; margin-top:-2px; background:currentColor; opacity:.75;
+      clip-path:polygon(0 0,58% 15%,100% 0,100% 68%,65% 100%,0 70%);
+    }
+    #agentworld .aw-prop { position:absolute; bottom:0; right:10%; width:21px; height:9px; background:var(--room); opacity:.65; transform:skewY(-12deg); }
+    #agentworld [data-state="sleeping"] .aw-sprite { animation:aw-sleep 4s ease-in-out infinite; opacity:.7; }
+    #agentworld [data-state="sleeping"] .aw-face::after { height:1px; }
+    #agentworld [data-state="sleeping"] .aw-prop { right:auto; width:33px; bottom:-3px; transform:skewY(-8deg); }
+    #agentworld [data-state="working"] .aw-sprite {
+      position:absolute; left:0; top:.35em;
+      animation:aw-work-cycle var(--cycle, 7s) var(--offset, 0s) linear infinite;
+    }
+    #agentworld [data-state="working"] .aw-body {
+      animation:aw-hands var(--cycle, 7s) var(--offset, 0s) linear infinite;
+    }
+    #agentworld [data-state="working"] .aw-prop {
+      bottom:.2em; right:8%; height:13px; box-shadow:0 -6px 0 -2px var(--room);
+      animation:aw-desk var(--cycle, 7s) var(--offset, 0s) linear infinite;
+    }
+    #agentworld [data-state="working"] .aw-bubble { border-color:var(--room); }
+    #agentworld [data-state="sleeping"] .aw-scene::after { content:"z"; position:absolute; top:-.1em; right:19%; color:var(--foreground); }
+    #agentworld[data-paused] .aw-sprite, #agentworld[data-paused] .aw-body, #agentworld[data-paused] .aw-prop { animation-play-state:paused; }
+    #agentworld .aw-inspector { display:grid; gap:.35em; }
+    @keyframes aw-work-cycle {
+      0%,100% { left:5%; transform:translateY(3px); }
+      6%,18% { transform:translateY(0); }
+      12%,24% { transform:translateY(3px); }
+      33%,73% { left:max(15%, calc(92% - 38px)); transform:translateY(0); }
+      79%,91% { transform:translateY(0); }
+      85%,97% { transform:translateY(3px); }
+    }
+    @keyframes aw-hands {
+      0%,35%,71%,100% { transform:none; }
+      39%,47%,55%,63% { transform:translate(3px,-2px) skewX(-12deg); }
+      43%,51%,59%,67% { transform:translate(1px,0); }
+    }
+    @keyframes aw-desk {
+      0%,34%,73%,100% { opacity:.55; }
+      44%,62% { opacity:.95; }
+      53% { opacity:.7; }
+    }
+    @keyframes aw-sleep {
+      0%,100% { transform:translateY(5px) rotate(-28deg) scale(.83); }
+      50% { transform:translateY(4px) rotate(-28deg) scale(.88); }
+    }
+    @media (max-width:620px) { #agentworld .aw-map { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (max-width:360px) { #agentworld .aw-map { grid-template-columns:1fr; } }
+    @media (prefers-reduced-motion:reduce) {
+      #agentworld .aw-sprite, #agentworld .aw-body, #agentworld .aw-prop { animation:none !important; }
+      #agentworld [data-state="working"] .aw-sprite { left:calc(50% - 14px); }
+      #agentworld [data-state="sleeping"] .aw-sprite { transform:translateY(5px) rotate(-28deg) scale(.83); }
+    }
+  </style>
+  <header class="aw-head">
+    <div><h1 id="aw-title">Santelices AgentWorld</h1><p>Santelices Content Studio · <span data-mode>Workday simulation</span></p></div>
+    <div><button class="btn" type="button" data-demo>Restart workday</button>
+    <button class="btn" type="button" data-pause>Pause workday</button>
+    <button class="btn" type="button" data-live-toggle hidden>Switch to live Codex</button></div>
+  </header>
+  <p data-phase aria-live="polite"></p>
+  <div class="aw-map" role="group" aria-label="AgentWorld studio map"></div>
+  <section class="card aw-inspector" aria-live="polite" aria-labelledby="aw-agent-name">
+    <h2 id="aw-agent-name">Studio Director</h2>
+    <p data-state-detail></p>
+    <p data-task-detail></p>
+  </section>
+</section>
+<script>
+  (() => {
+    const root = document.getElementById('agentworld');
+    const map = root.querySelector('.aw-map');
+    const demoButton = root.querySelector('[data-demo]');
+    const pauseButton = root.querySelector('[data-pause]');
+    const liveToggle = root.querySelector('[data-live-toggle]');
+    const modeOutput = root.querySelector('[data-mode]');
+    const phaseOutput = root.querySelector('[data-phase]');
+    const nameOutput = root.querySelector('#aw-agent-name');
+    const stateOutput = root.querySelector('[data-state-detail]');
+    const taskOutput = root.querySelector('[data-task-detail]');
+    const rooms = [
+      ['Director’s office', 'var(--viz-series-1,var(--blue))', [
+        ['Studio Director', 'The shared studio and activity indicators are complete. Audience validation is next.'],
+        ['CEO', 'Available for business priorities and revenue decisions.'],
+        ['Project manager', 'The launch plan is written. Audience validation is next.'],
+      ]],
+      ['Research desk', 'var(--viz-series-2,var(--purple))', [
+        ['Product researcher', 'The comparison method is ready. Audience demand research is queued.'],
+        ['Marketing', 'Script and captions are queued after the audience decision.'],
+        ['Accountant', 'Production time and costs will be recorded for the pilot.'],
+      ]],
+      ['Art studio', 'var(--viz-series-3,var(--green))', [
+        ['Visual designer', 'A concept for an original mango character is ready for storyboarding.'],
+        ['Game designer', 'Character concept guidance is available to the visual designer.'],
+        ['UX expert', 'Mobile readability review is queued for the storyboard.'],
+      ]],
+      ['Production lab', 'var(--viz-series-4,var(--orange))', [
+        ['Video producer', 'Turns the approved script and artwork into an animatic, then animates, edits, mixes, captions, and exports the episode.'],
+        ['Engineering manager', 'Automation review follows the first production run.'],
+        ['Developer', 'Production tooling and export automation support are available for the pilot.'],
+        ['DevOps', 'Account access and recovery setup are pending owner approval.'],
+      ]],
+      ['Review room', 'var(--viz-series-5,var(--blue))', [
+        ['YouTube channel manager', 'Prepares the upload package, audience settings, and playlist, then reviews channel analytics after release.'],
+        ['QA', 'Caption, audio, and mobile playback checks are queued.'],
+        ['SEO expert', 'Titles and descriptions will be reviewed with the pilot.'],
+        ['Lawyer', 'Asset rights review is available when sources are selected.'],
+      ]],
+    ];
+    const phases = [
+      ['Kickoff', {'Studio Director':'Setting the goal','Project manager':'Outlining the brief'}],
+      ['Audience research', {'Product researcher':'Comparing audiences','Accountant':'Checking pilot costs'}],
+      ['Script and storyboard', {'Marketing':'Writing the script','Visual designer':'Drawing the storyboard','Game designer':'Refining the character','UX expert':'Reviewing scene clarity'}],
+      ['Production', {'Video producer':'Animating and editing','Engineering manager':'Checking the export workflow','DevOps':'Preparing the release checklist'}],
+      ['Quality review', {'QA':'Checking captions','SEO expert':'Reviewing the title','Lawyer':'Checking asset rights'}],
+      ['Simulated release', {'Studio Director':'Signing off the pilot','Marketing':'Preparing channel edits','YouTube channel manager':'Preparing the upload package'}],
+      ['Complete', {}],
+    ];
+    const local = root.hasAttribute('data-local-feed');
+    let demo = !local;
+    let step = 0;
+    let paused = false;
+    let live = {connected:false, working:{}, other:0};
+    let selected = rooms[0][2][0];
+    const buttons = new Map();
+
+    function taskFor(agent) {
+      return demo ? phases[step][1][agent[0]] : live.working[agent[0]];
+    }
+
+    function agentState(agent) {
+      if (!demo && !live.connected) return 'Status unavailable';
+      if (taskFor(agent)) return 'Working';
+      if (demo && phases.slice(0, step).some(([, tasks]) => Object.hasOwn(tasks, agent[0]))) return 'Complete';
+      return 'Sleeping';
+    }
+
+    function updateText(element, value) {
+      if (element.textContent !== value) element.textContent = value;
+    }
+
+    function render() {
+      const finished = step === phases.length - 1;
+      root.toggleAttribute('data-paused', demo && paused);
+      for (const [agent, button] of buttons) {
+        const task = taskFor(agent);
+        button.dataset.state = task ? 'working' : demo || live.connected ? 'sleeping' : 'unknown';
+        button.setAttribute('aria-pressed', String(agent === selected));
+        updateText(button.querySelector('.aw-bubble'), task || agentState(agent));
+      }
+      updateText(nameOutput, selected[0]);
+      const task = taskFor(selected);
+      updateText(stateOutput, (demo ? 'Simulation · ' : 'Local Codex · ') + agentState(selected));
+      const completedTask = demo ? phases.slice(0, step).reverse().find(([, tasks]) => Object.hasOwn(tasks, selected[0]))?.[1][selected[0]] : null;
+      updateText(taskOutput, task || (completedTask ? 'Finished: ' + completedTask : demo ? selected[1] : live.connected ? 'No active task detected for this role.' : 'Waiting for the local activity feed.'));
+      updateText(modeOutput, demo ? 'Workday simulation' : live.connected ? 'Live Codex' : 'Codex feed unavailable');
+      const phaseText = demo
+        ? `Stage ${step + 1} of ${phases.length} · ${phases[step][0]}`
+        : live.other ? `${live.other} other Codex agent(s) working` : '';
+      updateText(phaseOutput, phaseText);
+      updateText(demoButton, demo ? finished ? 'Replay workday' : 'Restart workday' : 'Simulate a workday');
+      pauseButton.hidden = !demo || finished;
+      updateText(pauseButton, paused ? 'Resume workday' : 'Pause workday');
+      liveToggle.hidden = !local || !demo;
+    }
+
+    for (const [roomName, color, agents] of rooms) {
+      const room = document.createElement('section');
+      room.className = 'aw-room';
+      room.style.setProperty('--room', color);
+      const heading = document.createElement('h2');
+      heading.textContent = roomName;
+      const group = document.createElement('div');
+      group.className = 'aw-agents';
+      for (const agent of agents) {
+        const button = document.createElement('button');
+        button.className = 'aw-pet cursor-interaction';
+        button.type = 'button';
+        button.style.setProperty('--cycle', (6.5 + buttons.size % 4 * .7) + 's');
+        button.style.setProperty('--offset', (-buttons.size * .57) + 's');
+        button.innerHTML = '<span class="aw-bubble text-small"></span><span class="aw-scene" aria-hidden="true"><span class="aw-sprite"><span class="aw-face"></span><span class="aw-body"></span></span><span class="aw-prop"></span></span><span data-name></span>';
+        button.querySelector('[data-name]').textContent = agent[0];
+        button.addEventListener('click', () => { selected = agent; render(); });
+        buttons.set(agent, button);
+        group.append(button);
+      }
+      room.append(heading, group);
+      map.append(room);
+    }
+    let timer;
+    function queueStage() {
+      clearTimeout(timer);
+      if (!demo || paused || step === phases.length - 1) return;
+      timer = setTimeout(() => { step += 1; render(); queueStage(); }, 5500);
+    }
+    demoButton.addEventListener('click', () => { demo = true; step = 0; paused = false; render(); queueStage(); });
+    pauseButton.addEventListener('click', () => { paused = !paused; render(); queueStage(); });
+    liveToggle.addEventListener('click', () => { demo = false; render(); queueStage(); });
+    root.addEventListener('codex-activity', ({detail}) => {
+      live = detail;
+      if (!demo) render();
+    });
+    render();
+    queueStage();
+  })();
+</script>
+
+<section class="world-guide" aria-labelledby="world-guide-title">
+<h2 id="world-guide-title">How AgentWorld works</h2>
+<p>Santelices AgentWorld gives each role a desk in a shared studio. A working character walks to its desk, an idle character sleeps, and the bubble above each character shows its current status. Select any character to read the task in more detail.</p>
+<p>The workday simulation follows a Content Studio episode from planning and audience research through creative production, review, and a simulated release. The public demo uses sample tasks and never connects to anyone’s Codex session.</p>
+</section>
+</main></body></html>

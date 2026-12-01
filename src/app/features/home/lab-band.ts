@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 
-import { HOME_LAB } from './home.copy';
+import { HOME_LABS } from './home.copy';
 
-/** "Lab project" band for PetWorld: secondary to the services, plain link to a static page. */
+/** Homepage lab projects, each linked to a static demo. */
 @Component({
   selector: 'app-lab-band',
   templateUrl: './lab-band.html',
 })
 export class LabBand {
-  protected readonly lab = HOME_LAB;
+  protected readonly labs = HOME_LABS;
 }
