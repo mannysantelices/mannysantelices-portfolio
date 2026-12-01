@@ -1,4 +1,4 @@
-/* PetWorld project band follows the homepage case study. */
+/* Lab projects follow the homepage case study. */
 .lab-band {
   display: grid;
   grid-template-columns: 64px minmax(0, 1fr);
@@ -13,6 +13,12 @@
 .lab-art {
   width: 64px;
   height: 64px;
+}
+.lab-brand-art {
+  object-fit: contain;
+  padding: 18%;
+  border-radius: var(--radius-lg);
+  background: var(--teal-tint);
 }
 .lab-badge {
   display: inline-block;

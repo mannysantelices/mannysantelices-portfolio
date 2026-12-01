@@ -14,15 +14,27 @@ export const HOME_HERO: HeroCopy = {
   proof: ['Every change reviewed by a person', 'Scope agreed before we start', 'AWS-first'],
 };
 
-/** PetWorld lab band below the homepage case study. Owner-approved wording. */
-export const HOME_LAB = {
-  badge: 'Lab project',
-  title: 'PetWorld',
-  body: 'A 3D browser game where a pet lives, fights and grows on its own. Built in our own time; try the playable demo. It is a side project, not a client service.',
-  linkLabel: 'Play the PetWorld demo',
-  /** Relative to <base href>; the game is a static folder, not an Angular route. */
-  href: 'petworld/',
-} as const;
+/** Lab projects use plain links to static folders, relative to the site base href. */
+export const HOME_LABS = [
+  {
+    headingId: 'lab-title',
+    art: 'voxel',
+    badge: 'Lab project',
+    title: 'PetWorld',
+    body: 'A 3D browser game where a pet lives, fights and grows on its own. Built in our own time; try the playable demo. It is a side project, not a client service.',
+    linkLabel: 'Play the PetWorld demo',
+    href: 'petworld/',
+  },
+  {
+    headingId: 'agentworld-title',
+    art: 'brand',
+    badge: 'Workday simulation',
+    title: 'Santelices AgentWorld',
+    body: 'Explore a simulated studio workday. Select an agent to see its sample task as a project moves from research to production and review.',
+    linkLabel: 'Explore the AgentWorld demo',
+    href: 'agentworld/',
+  },
+] as const;
 
 export const HOME_SERVICES_SECTION: SectionCopy = {
   id: 'services',

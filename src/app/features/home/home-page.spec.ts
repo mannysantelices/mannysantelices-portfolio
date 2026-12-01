@@ -50,6 +50,19 @@ describe('HomePage', () => {
     }
   });
 
+  it('links both lab projects to their base-relative static demos', () => {
+    const labs = Array.from(page.querySelectorAll('#work aside.lab-band'));
+
+    expect(labs.map((lab) => lab.querySelector('h3')?.textContent)).toEqual([
+      'PetWorld',
+      'Santelices AgentWorld',
+    ]);
+    expect(labs.map((lab) => lab.querySelector('a')?.getAttribute('href'))).toEqual([
+      'petworld/',
+      'agentworld/',
+    ]);
+  });
+
   it('has no tools list and no bare fragment link', () => {
     expect(page.querySelectorAll('.chip').length).toBe(0);
     expect(page.querySelectorAll('a[href^="#"]').length).toBe(0);
