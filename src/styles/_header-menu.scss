@@ -36,7 +36,8 @@
   .nav-links {
     display: block;
   }
-  .nav-links a {
+  .nav-links a,
+  .work-dialog-trigger {
     display: flex;
     width: 100%;
     height: auto;

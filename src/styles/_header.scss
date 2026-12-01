@@ -82,7 +82,8 @@
   margin: 0;
   padding: 0;
 }
-.nav-links a {
+.nav-links a,
+.work-dialog-trigger {
   display: inline-flex;
   align-items: center;
   height: 44px;
@@ -93,8 +94,16 @@
   text-decoration: none;
   transition: color 0.15s ease;
 }
-.nav-links a:hover {
+.nav-links a:hover,
+.work-dialog-trigger:hover {
   color: var(--ink);
+}
+.work-dialog-trigger {
+  font-family: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 /* The current page is marked by the bar as well as the colour. */
 .nav-links a[aria-current='page'] {
@@ -154,9 +163,10 @@
 .nav-toggle {
   display: none;
 }
-/* Without scripting the theme button cannot act, so it is not shown at any width. */
+/* The footer still provides project links when scripting is disabled. */
 @media (scripting: none) {
-  .theme-toggle {
+  .theme-toggle,
+  .work-dialog-trigger {
     display: none;
   }
 }
