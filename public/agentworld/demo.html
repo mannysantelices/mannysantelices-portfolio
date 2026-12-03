@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l0vGJS7Q4xxJgZ9dxIObZrRdKHMfliV56EOX96N6S3Q='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l0vGJS7Q4xxJgZ9dxIObZrRdKHMfliV56EOX96N6S3Q='; style-src 'unsafe-inline'; connect-src 'none'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Santelices AgentWorld | Santelices Systems</title>
 <meta name="description" content="Explore how Santelices Systems agents take a project from research to review in an interactive studio.">
 <style>
@@ -12,12 +12,25 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
 .card {padding:1rem;border:1px solid var(--border);border-radius:.7rem}
 .text-small {font-size:.8em} .cursor-interaction {cursor:pointer}
 .world-guide {display:grid;gap:.5rem;margin:1.5rem 0}
+.world-nav {display:flex;flex-wrap:wrap;gap:0 1.25rem;margin-bottom:1rem}
+.world-nav a {display:inline-flex;align-items:center;min-height:44px}
 </style></head>
-<body><main><a href="../">Back to Santelices Systems</a>
+<body><main>
 <section id="agentworld" aria-labelledby="aw-title">
   <style>
     #agentworld { display:grid; gap:1em; }
-    #agentworld .aw-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.7em; }
+    #agentworld .aw-head {
+      display:grid; align-items:center; gap:clamp(1rem,3vw,2rem); padding:clamp(1rem,4vw,2rem);
+      border:1px solid var(--border); border-radius:1em;
+      background:radial-gradient(ellipse at 100% 0%,var(--accent),var(--popover) 70%);
+    }
+    #agentworld .aw-head p { max-width:52ch; margin-top:.45em; }
+    #agentworld .aw-banner { display:block; width:100%; height:auto; border-radius:.65em; }
+    #agentworld .aw-controls {
+      display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.65em 1em;
+    }
+    #agentworld .aw-actions { display:flex; flex-wrap:wrap; gap:.5em; }
+    #agentworld .aw-actions [hidden] { display:none; }
     #agentworld .aw-episode { display:flex; flex-wrap:wrap; align-items:center; gap:.5em; }
     #agentworld .aw-episode[hidden] { display:none; }
     #agentworld .aw-episode select { max-width:100%; }
@@ -109,6 +122,9 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
     }
     @media (max-width:620px) { #agentworld .aw-map { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media (max-width:360px) { #agentworld .aw-map { grid-template-columns:1fr; } }
+    @media (min-width:760px) {
+      #agentworld .aw-head:has(.aw-banner) { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+    }
     @media (prefers-reduced-motion:reduce) {
       #agentworld .aw-sprite, #agentworld .aw-body, #agentworld .aw-prop { animation:none !important; }
       #agentworld [data-state="working"] .aw-sprite { left:calc(50% - 14px); }
@@ -116,17 +132,26 @@ a {color:var(--ring)} h1,h2,p {margin:0} h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
     }
   </style>
   <header class="aw-head">
-    <div><h1 id="aw-title">Santelices AgentWorld</h1><p>Santelices Content Studio · <span data-mode>Workday simulation</span></p></div>
-    <div><button class="btn" type="button" data-demo>Restart workday</button>
-    <button class="btn" type="button" data-pause>Pause workday</button>
-    <button class="btn" type="button" data-live-toggle hidden>Switch to live Codex</button></div>
+    <div>
+      <h1 id="aw-title">Santelices AgentWorld</h1>
+      <p>Santelices Content Studio · <span data-mode>Workday simulation</span></p>
+      <p>Explore the studio’s work from research through animation and review.</p>
+    </div>
+    <img class="aw-banner" src="../assets/img/agentworld-hero.webp" alt="" width="1200" height="675" decoding="async">
   </header>
-  <div class="aw-episode" data-episode-controls>
-    <label for="aw-episode">Little Mango Stories episode</label>
-    <select class="btn" id="aw-episode">
-      <option value="toys">Mango Puts the Toys Away</option>
-      <option value="plant">Mango Waters the Plant</option>
-    </select>
+  <div class="aw-controls">
+    <div class="aw-episode" data-episode-controls>
+      <label for="aw-episode">Little Mango Stories episode</label>
+      <select class="btn" id="aw-episode">
+        <option value="toys">Mango Puts the Toys Away</option>
+        <option value="plant">Mango Waters the Plant</option>
+      </select>
+    </div>
+    <div class="aw-actions">
+      <button class="btn" type="button" data-demo>Restart workday</button>
+      <button class="btn" type="button" data-pause>Pause workday</button>
+      <button class="btn" type="button" data-live-toggle hidden>Switch to live Codex</button>
+    </div>
   </div>
   <p data-phase aria-live="polite"></p>
   <div class="aw-map" role="group" aria-label="AgentWorld studio map"></div>

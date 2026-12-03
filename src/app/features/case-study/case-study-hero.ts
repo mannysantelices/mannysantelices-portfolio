@@ -6,12 +6,13 @@ import { HERO_IMAGES } from '../../core/site/hero-images.data';
 import { HOME_LINK } from '../../core/site/nav.data';
 import { BookCall } from '../../shared/book-call/book-call';
 import { HeroMedia } from '../../shared/page-hero/hero-media';
+import { PageJumps } from '../../shared/page-jumps/page-jumps';
 import { RichText } from '../../shared/rich-text/rich-text';
 import { CASE_HERO } from './case-study.copy';
 
 @Component({
   selector: 'app-case-study-hero',
-  imports: [RouterLink, BookCall, HeroMedia, RichText],
+  imports: [RouterLink, BookCall, HeroMedia, PageJumps, RichText],
   templateUrl: './case-study-hero.html',
 })
 export class CaseStudyHero {

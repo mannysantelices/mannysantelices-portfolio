@@ -1,6 +1,6 @@
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { glob, readFile, writeFile } from 'node:fs/promises';
+import { glob, readFile, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -15,6 +15,10 @@ const output = outputFlag < 0
   ? 'dist/mannysantelices-portfolio'
   : args[outputFlag].split('=')[1] ?? args[outputFlag + 1];
 const browser = join(output, 'browser');
+
+const notFoundRoute = join(browser, 'not-found');
+await writeFile(join(browser, '404.html'), await readFile(join(notFoundRoute, 'index.html')));
+await rm(notFoundRoute, { recursive: true });
 
 // Angular generates executable inline hydration scripts per page. Data scripts are inert.
 const executableScripts = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;

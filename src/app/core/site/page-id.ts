@@ -5,7 +5,12 @@ export type PageId =
   | 'website-improvement'
   | 'devsecops-consulting'
   | 'about'
-  | 'case-study-own-site';
+  | 'case-study-own-site'
+  | 'storyhouse'
+  | 'agentworld'
+  | 'petworld';
 
-/** Pages that open with the shared image hero. The case study has a text-only hero. */
-export type HeroPageId = Exclude<PageId, 'case-study-own-site'>;
+export type ProjectPageId = Extract<PageId, 'storyhouse' | 'agentworld' | 'petworld'>;
+
+/** Pages that open with the shared image hero. */
+export type HeroPageId = Exclude<PageId, 'case-study-own-site' | ProjectPageId>;

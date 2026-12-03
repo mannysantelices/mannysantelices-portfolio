@@ -4,19 +4,24 @@ This file provides guidance to Claude Code when working in this repository.
 
 ## Project
 
-Six-page services site for Santelices Systems (latest Angular, standalone APIs), fully
+Services and project site for Santelices Systems (Angular standalone APIs), fully
 prerendered (`outputMode: "static"`) and deployed to GitHub Pages via
 `.github/workflows/deploy.yml`. Node version pinned in `.nvmrc`.
 
 ## Routes
 
 `/`, `/website-creation/`, `/website-improvement/`, `/devsecops-consulting/`, `/about/`,
-`/case-studies/own-site-rebuild/` (footer link only; text-only hero). `HERO_IMAGES` is keyed by
-`ImagePageId`; the home hero uses `public/assets/img/hero-art.svg` (brand v3, no preload).
-Canonical URLs end in a slash. There is no `/contact/` route (the contact section is the last
-child of `<main>` on every route) and no wildcard route (`public/404.html` answers unknown
-paths). Adding a route means: `app.routes.ts`, `core/site/page-id.ts`,
-`core/seo/page-meta.data.ts`, the JSON-LD graph, `public/sitemap.xml`, `public/404.html` links.
+`/case-studies/own-site-rebuild/`, `/storyhouse/`, `/agentworld/`, and `/petworld/`.
+Canonical URLs end in a slash. The contact section is the last child of `<main>` on every
+route. Add public routes to `app.routes.ts`, `core/site/page-id.ts`, the SEO metadata and
+structured data, and `public/sitemap.xml`. The server route configuration prerenders them
+from the app route list.
+
+Storyhouse uses Angular and keeps its episode assets under `public/storyhouse/`. The public
+AgentWorld and PetWorld pages embed their demos from `public/agentworld/demo.html` and
+`public/petworld/demo.html` so the website header stays shared. Generate the AgentWorld
+document with `--embedded`. Sync the PetWorld production bundle and assets from its own
+repository, omitting the in-game return link in the hosted document.
 
 ## Structure
 
@@ -98,8 +103,8 @@ paths). Adding a route means: `app.routes.ts`, `core/site/page-id.ts`,
 ## Deploy
 
 - `npm run build -- --base-href /mannysantelices-portfolio/` matches the GitHub Pages path. The
-  base path is also in `core/site/site.config.ts` (`BASE_PATH`), `public/404.html`,
-  `public/sitemap.xml` and `public/robots.txt` — change all of them together if the repo is
+  base path is also in `core/site/site.config.ts` (`BASE_PATH`), `public/sitemap.xml` and
+  `public/robots.txt` — change all of them together if the repo is
   ever renamed.
 - The workflow tests, then builds, removes `index.csr.html`, then uploads `dist/mannysantelices-portfolio/browser`.
   Actions are pinned to commit SHAs; `.github/dependabot.yml` keeps them and npm current.
@@ -178,9 +183,9 @@ paths). Adding a route means: `app.routes.ts`, `core/site/page-id.ts`,
   pages when a server entry exists; `@angular/build` has no option to turn it off. Nothing
   links to it. It is removed after the build (see Commands); the workflow does the same
   before the upload. An npm `postbuild` script would not run for `npx ng build`.
-- `public/404.html` is a static file outside the app: it carries its own copy of the colour
-  tokens and cannot load the hashed font files. Update it by hand when tokens, navigation
-  labels or the footer line change.
+- The build script writes the prerendered recovery route to `404.html`. GitHub Pages serves
+  it for missing paths. Angular's wildcard route keeps the recovery page and shared site
+  navigation available when the browser hydrates the original URL.
 - Unapproved copy must not be in the source at all: a flag that hides it from the HTML still
   ships the strings in the JS bundle.
 - Every "Book a call" link targets `BOOK_CALL_FRAGMENT` (`site.config.ts`) on the current route;
@@ -191,5 +196,5 @@ paths). Adding a route means: `app.routes.ts`, `core/site/page-id.ts`,
   generated from its PNGs (PIL), and the header mark is `public/assets/img/mark.svg`.
 - `public/sitemap.xml` `lastmod` is the date a page's content last changed, not the build date.
 - Brand accent is pink: light text `#a01048`, fills `#c0185a` (white label); dark text `#ff4d8d`, fills
-  `#ff1f6e` with a `#0b0b10` label (white fails there). `public/404.html` and the `theme-color` metas
-  in `index.html` carry copies. `public/icon-192.png` and `icon-512.png` back `manifest.webmanifest`.
+  `#ff1f6e` with a `#0b0b10` label (white fails there). The `theme-color` metas in `index.html`
+  carry copies. `public/icon-192.png` and `icon-512.png` back `manifest.webmanifest`.

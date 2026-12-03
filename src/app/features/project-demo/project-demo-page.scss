@@ -1,0 +1,15 @@
+:host {
+  display: block;
+  padding-top: var(--header-h);
+}
+
+iframe {
+  display: block;
+  width: 100%;
+  height: 100svh;
+  border: 0;
+}
+
+iframe.game {
+  height: max(380px, calc(100svh - var(--header-h)));
+}

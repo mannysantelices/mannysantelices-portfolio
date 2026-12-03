@@ -108,6 +108,13 @@ export function buildGraph(pageId: PageId): JsonLdGraph {
   if (pageId === 'case-study-own-site') {
     return caseStudyGraph();
   }
+  if (pageId === 'storyhouse' || pageId === 'agentworld' || pageId === 'petworld') {
+    const meta = PAGE_META[pageId];
+    const page = webPageNode(meta, pageId === 'storyhouse' ? 'CollectionPage' : 'WebPage', {
+      breadcrumb: reference(breadcrumbId(canonicalUrl(meta))),
+    });
+    return graphOf([websiteNode(), organizationNode(), breadcrumbNode(meta), page]);
+  }
   const service = SERVICES.find((candidate: ServiceSummary) => candidate.id === pageId);
   if (!service) {
     throw new Error(`No service is defined for page "${pageId}"`);

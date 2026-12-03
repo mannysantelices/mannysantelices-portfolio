@@ -73,18 +73,14 @@ describe('HomePage', () => {
     ]);
   });
 
-  it('features Storyhouse independently with two episode thumbnails and its own link', () => {
+  it('features Pip and the Puddle Boat with a direct Storyhouse episode link', () => {
     const feature = page.querySelector('#work aside.storyhouse-feature');
 
     expect(feature?.querySelector('h3')?.textContent).toBe('Santelices Storyhouse');
-    expect(feature?.querySelector('a')?.getAttribute('href')).toBe('storyhouse/');
-    const thumbnails = Array.from(feature?.querySelectorAll('img') ?? [], (image) =>
-      image.getAttribute('src'),
+    expect(feature?.querySelector('a')?.getAttribute('href')).toBe('storyhouse/#pip-puddle-boat');
+    expect(feature?.querySelector('img')?.getAttribute('src')).toBe(
+      'storyhouse/pip-and-the-puddle-boat.webp',
     );
-    expect(thumbnails).toEqual([
-      'storyhouse/mango-puts-the-toys-away.webp',
-      'storyhouse/mango-waters-the-plant.webp',
-    ]);
     expect(page.querySelector('.agentworld-feature a[href="storyhouse/"]')).toBeNull();
   });
 

@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
 import { routes } from './app.routes';
@@ -15,12 +15,13 @@ const EXPECTED_ROUTES: readonly RouteExpectation[] = [
   { url: '/website-improvement', heading: 'Website improvement' },
   { url: '/devsecops-consulting', heading: 'DevSecOps consulting' },
   { url: '/about', heading: 'About Santelices Systems' },
+  { url: '/storyhouse', heading: 'Santelices Storyhouse' },
   { url: '/case-studies/own-site-rebuild', heading: 'improving our own website' },
 ];
 
 describe('routes', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter(routes)] });
+    TestBed.configureTestingModule({ providers: [provideRouter(routes, withComponentInputBinding())] });
   });
 
   for (const expected of EXPECTED_ROUTES) {
@@ -40,6 +41,35 @@ describe('routes', () => {
       expect(element.querySelectorAll('h2').length).toBeGreaterThan(0);
       expect(element.querySelectorAll('h5, h6').length).toBe(0);
       expect(element.querySelectorAll('a[href^="#"]').length).toBe(0);
+
+      const isStoryhouse = expected.url === '/storyhouse';
+      const jumpLabel = isStoryhouse ? 'Browse series' : 'On this page';
+      const jumps = element.querySelectorAll<HTMLAnchorElement>(`nav[aria-label="${jumpLabel}"] a`);
+      expect(jumps.length).toBe(isStoryhouse ? 2 : 3);
+      for (const jump of jumps) {
+        const destination = new URL(jump.href);
+        expect(destination.pathname.replace(/\/$/, '')).toBe(expected.url.replace(/\/$/, ''));
+        expect(destination.hash).not.toBe('');
+        expect(element.querySelector(destination.hash)).not.toBeNull();
+      }
     });
   }
+
+  it.each([
+    ['/agentworld', 'Santelices AgentWorld', 'agentworld/demo.html'],
+    ['/petworld', 'PetWorld', 'petworld/demo.html'],
+  ])('renders the titled demo at %s', async (url, title, src) => {
+    const harness = await RouterTestingHarness.create(url);
+    const element = harness.routeNativeElement as HTMLElement;
+    const demo = element.querySelector('iframe');
+
+    expect(element.querySelector('h1')?.textContent).toBe(title);
+    expect(demo?.getAttribute('title')).toBe(title + ' interactive demo');
+    expect(demo?.getAttribute('src')).toBe(src);
+  });
+
+  it('shows a recovery page for unknown paths', async () => {
+    const harness = await RouterTestingHarness.create('/old-link');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Page not found');
+  });
 });

@@ -23,16 +23,11 @@ export const HOME_LAB = {
   href: 'petworld/',
 } as const;
 
-const STORYHOUSE_EPISODES = [
-  { title: 'Mango Puts the Toys Away', imagePath: 'storyhouse/mango-puts-the-toys-away.webp' },
-  { title: 'Mango Waters the Plant', imagePath: 'storyhouse/mango-waters-the-plant.webp' },
-] as const;
-
 export const HOME_AGENTWORLD = {
   title: 'Santelices AgentWorld',
   body: 'Step into a simulated Santelices Content Studio workday. Select an agent to see how a project moves from research through production and review.',
   episodesHeading: 'Little Mango Stories episodes',
-  episodes: STORYHOUSE_EPISODES.map((episode) => episode.title),
+  episodes: ['Mango Puts the Toys Away', 'Mango Waters the Plant'],
   linkLabel: 'Explore the AgentWorld demo',
   href: 'agentworld/',
   imagePath: 'assets/img/agentworld-hero.webp',
@@ -40,10 +35,10 @@ export const HOME_AGENTWORLD = {
 
 export const HOME_STORYHOUSE = {
   title: 'Santelices Storyhouse',
-  body: 'Watch Little Mango Stories, a pair of gentle animated adventures for toddlers and their grown-ups.',
-  linkLabel: 'Watch Little Mango Stories',
-  href: 'storyhouse/',
-  episodes: STORYHOUSE_EPISODES,
+  body: 'Pip’s leaf boat gets stuck on a pebble. Can he find a way around it?',
+  linkLabel: 'Watch Pip and the Puddle Boat',
+  href: 'storyhouse/#pip-puddle-boat',
+  imagePath: 'storyhouse/pip-and-the-puddle-boat.webp',
 } as const;
 
 export const HOME_SERVICES_SECTION: SectionCopy = {

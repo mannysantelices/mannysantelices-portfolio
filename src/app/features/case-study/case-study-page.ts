@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 
-import { PageId } from '../../core/site/page-id';
 import { BookCall } from '../../shared/book-call/book-call';
 import { PageSection } from '../../shared/page-section/page-section';
 import { RelatedServices } from '../../shared/related-services/related-services';
@@ -31,7 +30,7 @@ import { ResultsTable } from './results-table';
   templateUrl: './case-study-page.html',
 })
 export class CaseStudyPage {
-  protected readonly pageId: PageId = 'case-study-own-site';
+  protected readonly pageId = 'case-study-own-site';
   protected readonly problemSection = PROBLEM_SECTION;
   protected readonly problemIntro = PROBLEM_INTRO;
   protected readonly problemItems = PROBLEM_ITEMS;
