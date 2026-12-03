@@ -48,15 +48,15 @@ export const AWS_SECURITY_SNAPSHOT: Snapshot = {
     'Access: root account, MFA, access keys and over-broad permissions',
     'Public exposure: storage buckets, security groups and public endpoints',
     'Logging and detection: CloudTrail, GuardDuty and Security Hub status in your regions',
-    'Backups on your key data stores, and your top 5 cost lines from billing data',
+    'Backup and encryption settings for key data stores',
     'A report with your top 10 findings, in priority order, and a 20 to 30 minute recorded video walkthrough',
   ],
   time: 'Delivered within 5 business days of access',
   howBody:
-    'You fill in a short questionnaire and give written authorisation. We send a template for a read-only cross-account role (AWS-managed SecurityAudit and ViewOnlyAccess), which you create and can remove at any time. No access keys are shared. We look; we do not change anything.',
+    'You fill in a short questionnaire and give written authorisation. You create a scoped, read-only cross-account role for the designated reviewer. You can remove the role at any time. We review configuration and metadata.',
   credit: CREDIT,
   limits:
-    'One AWS account and the regions you use. Pipelines and infrastructure code are in the full DevSecOps review.',
+    'One AWS account and the regions you use. Billing analysis, pipelines and infrastructure code are scoped separately.',
 };
 
 /** Both Snapshots, in display order. */

@@ -35,7 +35,7 @@
         type="text"
         autocomplete="name"
         required
-        maxlength="100"
+        [attr.maxlength]="limits.name"
         [readOnly]="isSending()"
         [class.is-invalid]="!!errors().name"
         [attr.aria-invalid]="errors().name ? 'true' : null"
@@ -59,7 +59,7 @@
         spellcheck="false"
         placeholder="you@company.com"
         required
-        maxlength="254"
+        [attr.maxlength]="limits.email"
         [readOnly]="isSending()"
         [class.is-invalid]="!!errors().email"
         [attr.aria-invalid]="errors().email ? 'true' : null"
@@ -79,7 +79,7 @@
         rows="5"
         placeholder="What do you need help with?"
         required
-        maxlength="4000"
+        [attr.maxlength]="limits.message"
         [readOnly]="isSending()"
         [class.is-invalid]="!!errors().message"
         [attr.aria-invalid]="errors().message ? 'true' : null"

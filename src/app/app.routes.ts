@@ -5,6 +5,9 @@ import { AboutPage } from './features/about/about-page';
 import { CaseStudyPage } from './features/case-study/case-study-page';
 import { DevsecopsConsultingPage } from './features/devsecops-consulting/devsecops-consulting-page';
 import { HomePage } from './features/home/home-page';
+import { NotFoundPage } from './features/not-found/not-found-page';
+import { ProjectDemoPage } from './features/project-demo/project-demo-page';
+import { StoryhousePage } from './features/storyhouse/storyhouse-page';
 import { WebsiteCreationPage } from './features/website-creation/website-creation-page';
 import { WebsiteImprovementPage } from './features/website-improvement/website-improvement-page';
 
@@ -16,8 +19,8 @@ function pageData(pageId: PageId): PageRouteData {
   return { pageId };
 }
 
-// No wildcard route: unknown paths are answered by the host's 404.html.
-// Every path here is prerendered by the `**` rule in app.routes.server.ts.
+// The host serves the prerendered recovery page with its 404 status. The wildcard matches
+// the requested URL when Angular hydrates that page.
 export const routes: Routes = [
   { path: '', pathMatch: 'full', component: HomePage, data: pageData('home') },
   { path: 'website-creation', component: WebsiteCreationPage, data: pageData('website-creation') },
@@ -32,9 +35,22 @@ export const routes: Routes = [
     data: pageData('devsecops-consulting'),
   },
   { path: 'about', component: AboutPage, data: pageData('about') },
+  { path: 'storyhouse', component: StoryhousePage, data: pageData('storyhouse') },
+  {
+    path: 'agentworld',
+    component: ProjectDemoPage,
+    data: { pageId: 'agentworld', project: 'agentworld' },
+  },
+  {
+    path: 'petworld',
+    component: ProjectDemoPage,
+    data: { pageId: 'petworld', project: 'petworld' },
+  },
   {
     path: 'case-studies/own-site-rebuild',
     component: CaseStudyPage,
     data: pageData('case-study-own-site'),
   },
+  { path: 'not-found', component: NotFoundPage, title: 'Page not found' },
+  { path: '**', component: NotFoundPage, title: 'Page not found' },
 ];

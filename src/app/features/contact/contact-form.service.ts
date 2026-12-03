@@ -1,7 +1,12 @@
 import { Injectable, inject, signal } from '@angular/core';
 
 import { CONTACT_COPY } from './contact.copy';
-import { ContactFieldErrors, ContactValues, SendState } from './contact-form.model';
+import {
+  CONTACT_FIELD_LIMITS,
+  ContactFieldErrors,
+  ContactValues,
+  SendState,
+} from './contact-form.model';
 import { EmailJsAdapter } from './emailjs.adapter';
 
 function isBlank(value: string): boolean {
@@ -27,14 +32,20 @@ export class ContactFormService {
     const errors: Partial<Record<keyof ContactValues, string>> = {};
     if (isBlank(values.name)) {
       errors.name = CONTACT_COPY.errName;
+    } else if (values.name.length > CONTACT_FIELD_LIMITS.name) {
+      errors.name = CONTACT_COPY.errNameLength;
     }
     if (isBlank(values.email)) {
       errors.email = CONTACT_COPY.errEmailEmpty;
+    } else if (values.email.length > CONTACT_FIELD_LIMITS.email) {
+      errors.email = CONTACT_COPY.errEmailLength;
     } else if (hasEmailTypeMismatch || !hasDottedDomain(values.email)) {
       errors.email = CONTACT_COPY.errEmailFormat;
     }
     if (isBlank(values.message)) {
       errors.message = CONTACT_COPY.errMessage;
+    } else if (values.message.length > CONTACT_FIELD_LIMITS.message) {
+      errors.message = CONTACT_COPY.errMessageLength;
     }
     return errors;
   }

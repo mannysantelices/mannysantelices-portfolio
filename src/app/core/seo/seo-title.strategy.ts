@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { Meta, Title } from '@angular/platform-browser';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 import { PageId } from '../site/page-id';
@@ -21,11 +22,17 @@ function findPageId(root: ActivatedRouteSnapshot): PageId | null {
 @Injectable()
 export class SeoTitleStrategy extends TitleStrategy {
   private readonly seo = inject(SeoService);
+  private readonly meta = inject(Meta);
+  private readonly title = inject(Title);
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const pageId = findPageId(snapshot.root);
     if (pageId) {
+      this.meta.updateTag({ name: 'robots', content: 'index, follow' });
       this.seo.applyPage(pageId);
+    } else {
+      this.meta.updateTag({ name: 'robots', content: 'noindex' });
+      this.title.setTitle(this.buildTitle(snapshot) ?? 'Page not found');
     }
   }
 }

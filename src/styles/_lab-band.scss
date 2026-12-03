@@ -25,7 +25,8 @@
   border: 1px solid var(--line-strong);
   background: var(--bg-panel);
 }
-.agentworld-image {
+.agentworld-image,
+.storyhouse-image {
   display: block;
   width: 100%;
   height: auto;
@@ -53,26 +54,6 @@
   margin: 0 0 20px;
   padding-inline-start: 1.25em;
   color: var(--ink-dim);
-}
-.storyhouse-episodes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(10px, 2vw, 18px);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.storyhouse-episodes img {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin-block-end: 8px;
-  border-radius: var(--radius);
-}
-.storyhouse-episodes span {
-  color: var(--ink-dim);
-  font-size: 0.9rem;
-  line-height: 1.3;
 }
 .lab-badge {
   display: inline-block;

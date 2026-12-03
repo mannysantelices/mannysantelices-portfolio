@@ -20,7 +20,7 @@ import {
   readBotTrap,
   readValues,
 } from './contact-form.dom';
-import { ContactField, ContactFieldErrors } from './contact-form.model';
+import { CONTACT_FIELD_LIMITS, ContactField, ContactFieldErrors } from './contact-form.model';
 import { ContactFormService } from './contact-form.service';
 
 /** The enquiry form: template state and focus movement only. Rules live in the service. */
@@ -37,6 +37,7 @@ export class ContactForm {
   private readonly statusRegion = viewChild.required<ElementRef<HTMLElement>>('statusRegion');
 
   protected readonly mailtoHref = `mailto:${CONTACT_EMAIL}`;
+  protected readonly limits = CONTACT_FIELD_LIMITS;
   protected readonly errors = signal<ContactFieldErrors>({});
   /** Native validation works until the script runs; then the form validates itself. */
   protected readonly isHydrated = signal<boolean>(false);

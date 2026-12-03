@@ -7,6 +7,7 @@ import { HERO_IMAGES, HeroImage, ImagePageId } from '../../core/site/hero-images
 import { HOME_LINK } from '../../core/site/nav.data';
 import { BOOK_CALL_FRAGMENT } from '../../core/site/site.config';
 import { HeroCopy } from '../content.model';
+import { PageJumps } from '../page-jumps/page-jumps';
 import { HeroMedia } from './hero-media';
 
 /**
@@ -15,7 +16,7 @@ import { HeroMedia } from './hero-media';
  */
 @Component({
   selector: 'app-page-hero',
-  imports: [RouterLink, HeroMedia],
+  imports: [RouterLink, HeroMedia, PageJumps],
   templateUrl: './page-hero.html',
 })
 export class PageHero {

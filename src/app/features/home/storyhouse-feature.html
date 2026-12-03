@@ -6,19 +6,13 @@
       {{ storyhouse.linkLabel }}<span class="link-arrow" aria-hidden="true"></span>
     </a>
   </div>
-  <ul class="storyhouse-episodes" aria-label="Featured episodes">
-    @for (episode of storyhouse.episodes; track episode.imagePath) {
-      <li>
-        <img
-          [src]="episode.imagePath"
-          alt=""
-          width="960"
-          height="540"
-          loading="lazy"
-          decoding="async"
-        />
-        <span>{{ episode.title }}</span>
-      </li>
-    }
-  </ul>
+  <img
+    class="storyhouse-image"
+    [src]="storyhouse.imagePath"
+    alt=""
+    width="960"
+    height="540"
+    loading="lazy"
+    decoding="async"
+  />
 </aside>

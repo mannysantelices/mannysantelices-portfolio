@@ -4,7 +4,7 @@
    content keeps the `.wrap` gutter at every width. */
 .hero {
   position: relative;
-  padding-block: calc(var(--header-h) + 32px) 56px;
+  padding-block: calc(var(--header-h) + clamp(24px, 4vw, 56px)) clamp(32px, 6vw, 72px);
 }
 /* Wash behind the hero, full bleed; the content keeps the .wrap gutter. */
 .hero::before {
@@ -116,12 +116,11 @@
   .hero {
     grid-template-columns: 1.15fr 1fr;
     gap: 64px;
-    padding-block: calc(var(--header-h) + 96px) 112px;
   }
 
   .hero-home {
     grid-template-columns: 1.2fr 1fr;
-    padding-block: calc(var(--header-h) + 56px) 72px;
+    padding-bottom: 64px;
   }
 }
 

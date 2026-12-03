@@ -1,8 +1,7 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 
-export const serverRoutes: ServerRoute[] = [
-  {
-    path: '**',
-    renderMode: RenderMode.Prerender,
-  },
-];
+import { routes } from './app.routes';
+
+export const serverRoutes: ServerRoute[] = routes.map(({ path = '' }): ServerRoute =>
+  path === '**' ? { path, renderMode: RenderMode.Client } : { path, renderMode: RenderMode.Prerender },
+);

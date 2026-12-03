@@ -48,6 +48,27 @@ export const PAGE_META: Readonly<Record<PageId, PageMeta>> = {
     description: `Learn how ${BUSINESS_NAME} builds and improves websites, reviews AWS infrastructure and works remotely with clients worldwide.`,
     breadcrumbLabel: 'About',
   },
+  storyhouse: {
+    id: 'storyhouse',
+    path: 'storyhouse',
+    title: withBusinessName('Watch Pip and Mango at Santelices Storyhouse'),
+    description: 'Watch Pip and the Puddle Boat and more animated adventures with Pip and Mango from Santelices Storyhouse.',
+    breadcrumbLabel: 'Santelices Storyhouse',
+  },
+  agentworld: {
+    id: 'agentworld',
+    path: 'agentworld',
+    title: withBusinessName('Santelices AgentWorld'),
+    description: 'Explore how Santelices Systems agents take a project from research to review in an interactive studio.',
+    breadcrumbLabel: 'Santelices AgentWorld',
+  },
+  petworld: {
+    id: 'petworld',
+    path: 'petworld',
+    title: withBusinessName('PetWorld'),
+    description: 'Meet a tiny pet and watch it explore, survive, and grow on a painted 3D island.',
+    breadcrumbLabel: 'PetWorld',
+  },
   'case-study-own-site': {
     id: 'case-study-own-site',
     path: 'case-studies/own-site-rebuild',
