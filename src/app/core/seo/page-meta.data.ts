@@ -1,3 +1,5 @@
+import { PIP_ARTICLE } from '../site/blog.data';
+import { BLOG_LINK } from '../site/nav.data';
 import { PageId } from '../site/page-id';
 import { BUSINESS_NAME, SITE_URL } from '../site/site.config';
 import { PageMeta } from './page-meta.model';
@@ -47,6 +49,24 @@ export const PAGE_META: Readonly<Record<PageId, PageMeta>> = {
     title: `About ${BUSINESS_NAME}`,
     description: `Learn how ${BUSINESS_NAME} builds and improves websites, reviews AWS infrastructure and works remotely with clients worldwide.`,
     breadcrumbLabel: 'About',
+  },
+  blog: {
+    id: 'blog',
+    path: BLOG_LINK.path.slice(1),
+    title: `${BUSINESS_NAME} Blog`,
+    description: 'Read the Santelices Systems blog for a behind-the-scenes look at our websites, AI workflows, and original Storyhouse productions.',
+    breadcrumbLabel: BLOG_LINK.label,
+  },
+  'pip-production': {
+    id: 'pip-production',
+    path: PIP_ARTICLE.path.slice(1),
+    title: withBusinessName('Is This AI-Generated? Making Pip’s Puddle Boat'),
+    description: 'Was Pip’s Puddle Boat AI-generated? See how Santelices Systems planned, animated, voiced, and edited the Storyhouse episode.',
+    breadcrumbLabel: 'How We Made Pip’s Puddle Boat',
+    ogType: 'article',
+    publishedDate: PIP_ARTICLE.date,
+    headline: PIP_ARTICLE.title,
+    image: PIP_ARTICLE.image,
   },
   storyhouse: {
     id: 'storyhouse',

@@ -2,14 +2,14 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { CurrentRouteService } from '../../core/navigation/current-route.service';
-import { PageId, ProjectPageId } from '../../core/site/page-id';
+import { BlogPageId, PageId, ProjectPageId } from '../../core/site/page-id';
 
 interface PageJump {
   readonly fragment: string;
   readonly label: string;
 }
 
-type PageWithJumps = Exclude<PageId, ProjectPageId>;
+type PageWithJumps = Exclude<PageId, ProjectPageId | BlogPageId>;
 
 const PAGE_JUMPS: Readonly<Record<PageWithJumps, readonly PageJump[]>> = {
   home: [

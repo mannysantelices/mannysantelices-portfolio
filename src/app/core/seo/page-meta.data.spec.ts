@@ -12,8 +12,8 @@ function distinctCount(values: readonly string[]): number {
 }
 
 describe('page meta data', () => {
-  it('defines nine pages', () => {
-    expect(ALL_PAGE_META.length).toBe(9);
+  it('defines eleven pages', () => {
+    expect(ALL_PAGE_META.length).toBe(11);
   });
 
   for (const meta of ALL_PAGE_META) {

@@ -8,9 +8,13 @@ export type PageId =
   | 'case-study-own-site'
   | 'storyhouse'
   | 'agentworld'
-  | 'petworld';
+  | 'petworld'
+  | 'blog'
+  | 'pip-production';
+
+export type BlogPageId = 'blog' | 'pip-production';
 
 export type ProjectPageId = Extract<PageId, 'storyhouse' | 'agentworld' | 'petworld'>;
 
 /** Pages that open with the shared image hero. */
-export type HeroPageId = Exclude<PageId, 'case-study-own-site' | ProjectPageId>;
+export type HeroPageId = Exclude<PageId, 'case-study-own-site' | ProjectPageId | BlogPageId>;

@@ -3,6 +3,7 @@ import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
 import { routes } from './app.routes';
+import { PIP_ARTICLE } from './core/site/blog.data';
 
 interface RouteExpectation {
   readonly url: string;
@@ -54,6 +55,22 @@ describe('routes', () => {
       }
     });
   }
+
+  it('links the blog index and Storyhouse to the production article', async () => {
+    const harness = await RouterTestingHarness.create('/blog');
+    const articleLink = () =>
+      harness.routeNativeElement?.querySelector<HTMLAnchorElement>(
+        `a[href$="${PIP_ARTICLE.path}"]`,
+      );
+
+    expect(articleLink()?.textContent).toContain(PIP_ARTICLE.title);
+
+    await harness.navigateByUrl('/storyhouse');
+    expect(articleLink()?.textContent).toContain('How we made this episode');
+
+    await harness.navigateByUrl(PIP_ARTICLE.path);
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe(PIP_ARTICLE.title);
+  });
 
   it.each([
     ['/agentworld', 'Santelices AgentWorld', 'agentworld/demo.html'],

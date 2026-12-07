@@ -41,3 +41,5 @@ h3 { font-size: 1.1rem; }
   .series-pip .episodes { grid-template-columns: 1fr; }
   .series-mango .episodes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.production-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; }

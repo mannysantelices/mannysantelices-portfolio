@@ -1,0 +1,109 @@
+.blog-page {
+  padding-top: calc(var(--header-h) + clamp(2rem, 6vw, 5rem));
+  padding-bottom: clamp(2.5rem, 6vw, 5rem);
+}
+
+.blog-intro {
+  max-width: 55rem;
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+h1, h2 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+h1 {
+  margin: .35rem 0 .85rem;
+  font-size: clamp(2.1rem, 5.6vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+
+h2 {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -.025em;
+}
+
+p { margin: 0 0 1rem; }
+.blog-intro p, .post-meta, figcaption { color: var(--ink-dim); }
+
+.blog-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-text);
+  text-underline-offset: .2em;
+}
+
+.post-meta { font-size: .9rem; }
+.meta-divider { margin-inline: .3em; }
+
+.article-hero, .post-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.1rem;
+  background: var(--bg-panel);
+}
+
+.article-hero {
+  background: radial-gradient(ellipse at 0 0, var(--accent-tint), var(--bg-panel) 70%);
+}
+
+.article-lede, .post-card-copy {
+  align-self: center;
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-figure img, .post-card img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-figure {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  margin: 0;
+}
+
+.hero-figure img { border-radius: 0; }
+
+.hero-figure figcaption {
+  margin: 0;
+  padding: .45rem 1rem;
+  background: var(--bg-panel);
+}
+
+.post-card a { text-underline-offset: .17em; }
+.post-card a:hover { color: var(--accent-text); }
+
+.article-body {
+  width: min(100%, 45rem);
+  margin: clamp(2.5rem, 7vw, 5rem) auto 0;
+}
+
+.article-body section {
+  padding: 0;
+  margin-top: clamp(1.75rem, 5vw, 3rem);
+}
+
+.article-body section:first-child { margin-top: 0; }
+figure { margin: 1.5rem 0 0; }
+figure img { border-radius: .7rem; }
+figcaption { margin-top: .6rem; font-size: .9rem; }
+
+@media (min-width: 760px) {
+  .article-hero { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .article-lede { grid-area: 1 / 1; }
+  .hero-figure { grid-area: 1 / 2; }
+  .post-card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

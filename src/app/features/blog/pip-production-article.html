@@ -1,0 +1,52 @@
+<article class="wrap blog-page" aria-labelledby="article-title">
+  <header class="blog-intro">
+    <a class="blog-back" [routerLink]="blog.path">All posts</a>
+    <h1 id="article-title">{{ post.title }}</h1>
+    <p class="post-meta">By {{ author }} <span class="meta-divider" aria-hidden="true">·</span> <time [attr.datetime]="post.date">{{ post.displayDate }}</time></p>
+  </header>
+
+  <div class="article-hero">
+    <figure class="hero-figure">
+      <img
+        [src]="post.image.path" [alt]="post.image.alt"
+        [width]="post.image.width" [height]="post.image.height" fetchpriority="high" decoding="async"
+      />
+      <figcaption>AI-generated illustration for this article.</figcaption>
+    </figure>
+    <div class="article-lede">
+      <h2>Was the episode made with AI?</h2>
+      <p><strong>Yes.</strong> We used Adobe Firefly to animate individual shots and ElevenLabs to generate dialogue and narration from a script. We planned the episode shot by shot, checked that Pip and his surroundings matched between shots, and assembled the clips, voices, music, and effects into the final two-minute film.</p>
+      <a class="btn btn-primary" routerLink="/storyhouse" fragment="pip-puddle-boat">Watch the episode</a>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <section aria-labelledby="story-plan">
+      <h2 id="story-plan">We started with a leaf, a pebble, and a problem</h2>
+      <p>Pip floats a golden leaf across a puddle. It bumps into a pebble and stops. Pip reaches for it, then tries blowing it free. A small nudge from a twig finally gets the boat moving. The shot list gives each attempt its own moment, including a pause after the narrator asks what might help Pip.</p>
+      <figure>
+        <img src="assets/blog/pips-puddle-boat-frame-study.webp"
+          alt="Four production frames showing Pip launching the leaf, watching it get stuck, nudging it with a twig, and watching it float free."
+          width="1200" height="675" loading="lazy" decoding="async" />
+        <figcaption>Four frames from the episode’s visual study show the launch, the stuck boat, the nudge, and the boat floating free.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="animation">
+      <h2 id="animation">We animated one action at a time</h2>
+      <p>We prepared 14 starting frames and used them to guide the Firefly clips. Each shot had a single action, such as the leaf tapping the pebble or Pip reaching with the twig. We checked the starting frames side by side for Pip’s yellow boots, the pebble’s position, and the direction of the light. Those details help separate clips read as one continuous scene.</p>
+    </section>
+
+    <section aria-labelledby="voices-and-edit">
+      <h2 id="voices-and-edit">The voices, sound, and timing came together in the edit</h2>
+      <p>We generated Pip’s lines and the narrator’s lines separately in ElevenLabs. The script called for a whisper at the start, surprise when the boat got stuck, and a quiet goodbye at the end. Keeping the voices separate from the animation let us time the little tap when the leaf hits the pebble and leave room for viewers to answer the narrator.</p>
+      <p>The final cut combines the selected shots, dialogue, music, and sound effects with the Storyhouse intro and outro. Storyhouse carries the two-minute episode with English captions.</p>
+    </section>
+
+    <section aria-labelledby="what-to-watch-for">
+      <h2 id="what-to-watch-for">Watch the moment Pip frees the boat</h2>
+      <p>Watch the leaf turn sideways as it slips past the pebble. That small payoff depends on three beats landing in order. The boat has to stop, Pip’s first attempts have to fall short, and the nudge has to be small enough to feel like his discovery.</p>
+      <a class="btn btn-primary" routerLink="/storyhouse" fragment="pip-puddle-boat">Watch Pip and the Puddle Boat</a>
+    </section>
+  </div>
+</article>
