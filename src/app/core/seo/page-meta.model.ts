@@ -1,4 +1,5 @@
 import { PageId } from '../site/page-id';
+import { SocialImage } from '../site/site.config';
 
 export interface PageMeta {
   readonly id: PageId;
@@ -14,4 +15,5 @@ export interface PageMeta {
   readonly publishedDate?: string;
   /** Article only: the visible `h1` and the JSON-LD `headline`, typed once. */
   readonly headline?: string;
+  readonly image?: SocialImage;
 }

@@ -45,7 +45,7 @@ describe('SiteHeader', () => {
     expect(wordmark?.querySelector('img')?.getAttribute('alt')).toBe('');
   });
 
-  it('links to the three services and the about page, then the contact control', () => {
+  it('links to the services, About, Blog, and Contact', () => {
     const links = Array.from(host.querySelectorAll<HTMLAnchorElement>('.nav-links a'));
     const hrefs = links.map((link: HTMLAnchorElement) => link.getAttribute('href'));
 
@@ -54,6 +54,7 @@ describe('SiteHeader', () => {
       '/website-improvement',
       '/devsecops-consulting',
       '/about',
+      '/blog',
     ]);
     expect(host.querySelector('.nav-cta')?.getAttribute('href')).toBe('/#contact');
   });

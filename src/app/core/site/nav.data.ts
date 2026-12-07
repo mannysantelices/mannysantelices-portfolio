@@ -11,6 +11,7 @@ function toNavLink(service: ServiceSummary): NavLink {
 }
 
 export const HOME_LINK: NavLink = { label: 'Home', path: '/' };
+export const BLOG_LINK: NavLink = { label: 'Blog', path: '/blog' };
 export const ABOUT_LINK: NavLink = { label: 'About', path: '/about' };
 /** Footer only: one case study does not earn a header slot (ux spec section 4). */
 export const CASE_STUDY_LINK: NavLink = {
@@ -18,8 +19,8 @@ export const CASE_STUDY_LINK: NavLink = {
   path: '/case-studies/own-site-rebuild',
 };
 
-/** Header links, in order. The wordmark is the fifth destination (home). */
-export const PRIMARY_NAV_LINKS: readonly NavLink[] = [...SERVICES.map(toNavLink), ABOUT_LINK];
+/** Header links, in order. The wordmark links home. */
+export const PRIMARY_NAV_LINKS: readonly NavLink[] = [...SERVICES.map(toNavLink), ABOUT_LINK, BLOG_LINK];
 export const FOOTER_NAV_LINKS: readonly NavLink[] = [
   HOME_LINK,
   ...PRIMARY_NAV_LINKS,
@@ -30,7 +31,7 @@ export const FOOTER_NAV_LINKS: readonly NavLink[] = [
 export const LAB_LINK = { label: 'PetWorld (lab project)', href: 'petworld/' } as const;
 
 export const FOOTER_SERVICE_LINKS: readonly NavLink[] = SERVICES.map(toNavLink);
-export const FOOTER_COMPANY_LINKS: readonly NavLink[] = [HOME_LINK, ABOUT_LINK, CASE_STUDY_LINK];
+export const FOOTER_COMPANY_LINKS: readonly NavLink[] = [HOME_LINK, ABOUT_LINK, BLOG_LINK, CASE_STUDY_LINK];
 
 export const CONTACT_LABEL: string = 'Contact';
 /** Fragment ids owned by the shell. Link to them as the current route plus the fragment. */

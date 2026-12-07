@@ -38,7 +38,7 @@ export class SeoService {
     }
   }
 
-  /** Present on the case study only; removed again on client navigation to any other page. */
+  /** Present on articles and removed on client navigation to other pages. */
   private updateArticleTag(tag: MetaDefinition | null): void {
     if (tag) {
       this.metaService.updateTag(tag);

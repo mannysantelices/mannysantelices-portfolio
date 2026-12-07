@@ -106,11 +106,12 @@ function breadcrumbItem(position: number, meta: PageMeta): JsonLdNode {
   };
 }
 
-export function breadcrumbNode(meta: PageMeta): JsonLdNode {
+export function breadcrumbNode(meta: PageMeta, parent?: PageMeta): JsonLdNode {
+  const trail = parent ? [PAGE_META.home, parent, meta] : [PAGE_META.home, meta];
   return {
     '@type': 'BreadcrumbList',
     '@id': breadcrumbId(canonicalUrl(meta)),
-    itemListElement: [breadcrumbItem(1, PAGE_META.home), breadcrumbItem(2, meta)],
+    itemListElement: trail.map((item, index) => breadcrumbItem(index + 1, item)),
   };
 }
 

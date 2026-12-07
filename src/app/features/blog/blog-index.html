@@ -1,0 +1,17 @@
+<div class="wrap blog-page">
+  <header class="blog-intro">
+    <h1>Santelices Systems Blog</h1>
+    <p>How we build and review our websites, AI workflows, and original productions.</p>
+  </header>
+  <article class="post-card" aria-labelledby="pip-post-title">
+    <img
+      [src]="post.image.path" alt="" [width]="post.image.width" [height]="post.image.height"
+      fetchpriority="high" decoding="async"
+    />
+    <div class="post-card-copy">
+      <p class="post-meta"><time [attr.datetime]="post.date">{{ post.displayDate }}</time></p>
+      <h2 id="pip-post-title"><a [routerLink]="post.path">{{ post.title }}</a></h2>
+      <p>{{ post.summary }}</p>
+    </div>
+  </article>
+</div>

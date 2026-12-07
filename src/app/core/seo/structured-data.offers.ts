@@ -5,7 +5,6 @@ import { PageMeta } from './page-meta.model';
 import {
   JsonLdNode,
   ORGANIZATION_ID,
-  WEBSITE_ID,
   reference,
   serviceId,
   webPageId,
@@ -44,25 +43,21 @@ export function snapshotServiceNode(snapshot: Snapshot): JsonLdNode {
   };
 }
 
-/** The case study's Article (search spec 2.4). `headline` must equal the visible `h1`. */
-export function articleNode(meta: PageMeta): JsonLdNode {
+/** The headline must equal the visible page heading. */
+export function articleNode(meta: PageMeta, type: 'Article' | 'BlogPosting'): JsonLdNode {
   const url = canonicalUrl(meta);
   return {
-    '@type': 'Article',
+    '@type': type,
     '@id': `${url}#article`,
     headline: meta.headline,
     description: meta.description,
     url,
     mainEntityOfPage: reference(webPageId(url)),
-    image: `${SITE_URL}${SOCIAL_IMAGE.path}`,
+    image: `${SITE_URL}${(meta.image ?? SOCIAL_IMAGE).path}`,
     datePublished: meta.publishedDate,
     dateModified: meta.publishedDate,
     inLanguage: 'en',
     author: reference(ORGANIZATION_ID),
     publisher: reference(ORGANIZATION_ID),
-    about: [
-      reference(WEBSITE_ID),
-      reference(serviceId(canonicalUrl(PAGE_META['website-improvement']))),
-    ],
   };
 }

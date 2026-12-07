@@ -19,6 +19,7 @@ import {
   JsonLdNode,
   ORGANIZATION_ID,
   PERSON_ID,
+  WEBSITE_ID,
   breadcrumbId,
   reference,
   serviceId,
@@ -80,9 +81,10 @@ function serviceGraph(service: ServiceSummary): JsonLdGraph {
   ]);
 }
 
-/** `/case-studies/own-site-rebuild/` (site-offer-update search spec 2.4). */
-function caseStudyGraph(): JsonLdGraph {
-  const meta: PageMeta = PAGE_META['case-study-own-site'];
+function articleGraph(pageId: 'case-study-own-site' | 'pip-production'): JsonLdGraph {
+  const meta = PAGE_META[pageId];
+  const isBlogPost = pageId === 'pip-production';
+  const article = articleNode(meta, isBlogPost ? 'BlogPosting' : 'Article');
   const canonical = canonicalUrl(meta);
   const page = webPageNode(meta, 'WebPage', {
     breadcrumb: reference(breadcrumbId(canonical)),
@@ -91,8 +93,14 @@ function caseStudyGraph(): JsonLdGraph {
   return graphOf([
     websiteNode(),
     organizationNode(),
-    articleNode(meta),
-    breadcrumbNode(meta),
+    isBlogPost ? article : {
+      ...article,
+      about: [
+        reference(WEBSITE_ID),
+        reference(serviceId(canonicalUrl(PAGE_META['website-improvement']))),
+      ],
+    },
+    breadcrumbNode(meta, isBlogPost ? PAGE_META.blog : undefined),
     page,
   ]);
 }
@@ -105,12 +113,13 @@ export function buildGraph(pageId: PageId): JsonLdGraph {
   if (pageId === 'about') {
     return aboutGraph();
   }
-  if (pageId === 'case-study-own-site') {
-    return caseStudyGraph();
+  if (pageId === 'case-study-own-site' || pageId === 'pip-production') {
+    return articleGraph(pageId);
   }
-  if (pageId === 'storyhouse' || pageId === 'agentworld' || pageId === 'petworld') {
+  if (pageId === 'blog' || pageId === 'storyhouse' || pageId === 'agentworld' || pageId === 'petworld') {
     const meta = PAGE_META[pageId];
-    const page = webPageNode(meta, pageId === 'storyhouse' ? 'CollectionPage' : 'WebPage', {
+    const type = pageId === 'storyhouse' || pageId === 'blog' ? 'CollectionPage' : 'WebPage';
+    const page = webPageNode(meta, type, {
       breadcrumb: reference(breadcrumbId(canonicalUrl(meta))),
     });
     return graphOf([websiteNode(), organizationNode(), breadcrumbNode(meta), page]);
